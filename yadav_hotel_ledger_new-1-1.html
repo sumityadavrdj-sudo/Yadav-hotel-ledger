@@ -158,18 +158,76 @@ main{scroll-padding-bottom:160px}
 .page{padding-bottom:8px}
 
 .att-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:5px;margin-top:10px}.att-day{border:1px solid #e2eae5;background:#fff;border-radius:10px;min-height:42px;padding:5px 2px;text-align:center;font-size:12px}.att-day.present{background:#e5f7ec;border-color:#9bd5b1;color:#087443;font-weight:800}.att-day.absent{background:#fff0f0;border-color:#efb2b2;color:#b43e3e;font-weight:800}.att-day.selected{outline:2px solid #087443}.att-day .dot{display:block;font-size:10px;color:#89958d}.backup-ok{color:#087443;font-weight:700}
+
+
+/* YADAV HOTEL — premium modern white dashboard refresh */
+:root{--g:#08784b;--p:#eaf6ef;--bg:#f5f8f6;--ink:#14251c;--muted:#718078;--line:#e4ece7;--gold:#c6a15b}
+html{background:#f5f8f6;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 92% 0%,#e8f5ed 0,transparent 34%),#f5f8f6;color:#14251c;letter-spacing:-.12px}
+header{position:relative;isolation:isolate;padding:22px 20px 23px;background:linear-gradient(118deg,#06472f 0%,#08784b 58%,#0c9660 100%);color:#fff;border:0;border-radius:0 0 30px 30px;box-shadow:0 12px 30px rgba(4,75,46,.18);overflow:hidden}
+header:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-72px;top:-105px;border:1px solid rgba(255,255,255,.19);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.045),0 0 0 38px rgba(255,255,255,.035)}
+header:after{content:"";position:absolute;z-index:-1;width:88px;height:88px;right:25px;bottom:-54px;border-radius:50%;background:rgba(255,255,255,.08)}
+header .brand{font-size:25px;font-weight:900;letter-spacing:1.15px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.12)}
+header small{margin-top:6px;color:#e4f3e9;font-size:12px;letter-spacing:1.45px;font-weight:650}
+main{max-width:680px;padding:19px 15px calc(112px + env(safe-area-inset-bottom))}
+h2{font-size:22px;font-weight:850;letter-spacing:-.65px}
+h3{font-size:18px;font-weight:800;letter-spacing:-.35px}
+#dashboard.active>div:first-child{padding:4px 2px 7px;align-items:center!important}
+#dashboard.active>div:first-child>b{font-size:21px;font-weight:900;letter-spacing:-.65px;color:#173328}
+#dashboard #dashMonth{border:1px solid #dce9e1;background:#fff;border-radius:15px;box-shadow:0 4px 14px rgba(24,66,43,.055);font-weight:650;color:#244235;min-height:48px}
+.card,.item{border:1px solid #e5eee8;border-radius:22px;box-shadow:0 8px 22px rgba(24,66,43,.055),0 1px 3px rgba(24,66,43,.035)}
+#dashboard .card.metric.section-total{padding:20px 18px;border-radius:25px;box-shadow:0 10px 25px rgba(24,66,43,.075);border:1px solid #e1ece5;position:relative;overflow:hidden}
+#dashboard .card.metric.section-total:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#08784b,#49b77f,#c6a15b);opacity:.95}
+#dashboard .card.metric.section-total:after{content:"";position:absolute;right:-34px;top:20px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#eaf6ef 0 42%,rgba(234,246,239,.42) 43% 65%,transparent 66%);pointer-events:none}
+#dashboard .section-total>small{font-size:15px;font-weight:800;color:#63756b}
+#dashboard .section-total>strong{font-size:36px;font-weight:900;letter-spacing:-1.1px;color:#08784b;margin:9px 0 17px}
+#dashboard .history-head{position:relative;z-index:1}
+#dashboard .history-link{background:#f7fbf8;border:1px solid #dcebe1;color:#08784b;border-radius:999px;padding:10px 13px;font-size:13px;font-weight:800;box-shadow:0 2px 7px rgba(8,120,75,.045)}
+#dashboard .split-box{position:relative;z-index:1;border-radius:17px;padding:13px 14px;min-height:76px;border:1px solid #e3ece6;box-shadow:inset 0 1px 0 rgba(255,255,255,.9);transition:transform .15s ease,box-shadow .15s ease}
+#dashboard .split-box:active{transform:scale(.98);box-shadow:0 2px 8px rgba(8,70,43,.08)}
+#dashboard .split-box.cash-box{background:linear-gradient(145deg,#f1f8f3,#eaf4ed);border-color:#dcebe1}
+#dashboard .split-box.upi-box{background:linear-gradient(145deg,#f2f6fc,#eaf0fa);border-color:#dfe7f3}
+#dashboard .split-box small{font-size:13px;font-weight:750;color:#66776d}
+#dashboard .split-box b{font-size:23px;font-weight:900;letter-spacing:-.5px;color:#1a2b22}
+#dashboard .card.metric:not(.section-total){border-radius:23px;padding:18px 18px;background:linear-gradient(145deg,#fff,#fbfdfb);box-shadow:0 8px 22px rgba(24,66,43,.055)}
+#dashboard .card.metric:not(.section-total)>strong{font-size:34px;font-weight:900;letter-spacing:-.8px;color:#173c2b}
+#dashboard>.card:not(.metric){border-radius:24px;padding:18px;background:#fff;box-shadow:0 8px 22px rgba(24,66,43,.055)}
+#dashboard #chart{height:180px}
+#dashboard .bars{gap:8px;padding:14px 5px 0;height:190px}
+#dashboard .bars .bar{width:58%;border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,#37b77d 0%,#08784b 100%);box-shadow:0 3px 8px rgba(8,120,75,.15)}
+#dashboard .bars .barcol small{font-size:11px;font-weight:650;color:#718078}
+input,select{border:1px solid #dfe9e3;border-radius:14px;background:#fff;box-shadow:0 2px 7px rgba(24,66,43,.025);color:#20372b;min-height:48px;padding:12px 14px}
+input:focus,select:focus{outline:3px solid rgba(8,120,75,.12);border-color:#70b894}
+.btn{border-radius:14px;background:linear-gradient(135deg,#08784b,#0b9660);box-shadow:0 5px 12px rgba(8,120,75,.16);font-weight:800;letter-spacing:.05px}
+.btn.light,.light{background:#eaf6ef;color:#08784b;box-shadow:none;border:1px solid #dcebe1}
+.btn.red,.red{background:#fff1f0;color:#b94a45;box-shadow:none}
+.item{padding:13px 14px;background:#fff}
+.tabs{background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #e4ece7;box-shadow:0 -8px 28px rgba(20,55,36,.09);padding:9px 3px calc(9px + env(safe-area-inset-bottom));}
+.tabs button{border-radius:14px;margin:0 3px;padding:5px 1px;color:#7b8981;font-size:12px;font-weight:750;transition:background .15s ease,color .15s ease}
+.tabs button b{font-size:22px;margin-bottom:3px}
+.tabs button.active{background:#eaf6ef;color:#08784b}
+.sheet{border-radius:26px 26px 0 0;box-shadow:0 -12px 38px rgba(10,40,25,.18);border:1px solid #e5eee8}
+.sheethead{padding:7px 0 14px}
+.sheethead:before{content:"";position:absolute;top:-8px;left:calc(50% - 20px);width:40px;height:4px;border-radius:9px;background:#d8e3dc}
+.pill{font-weight:750;padding:5px 10px}
+.history-summary,.staff-ledger-summary>div{border-radius:16px}
+@media(max-width:390px){header{padding:20px 17px 21px}header .brand{font-size:23px}main{padding-left:12px;padding-right:12px}#dashboard .section-total>strong{font-size:32px}#dashboard .split-box{padding:11px 10px}#dashboard .split-box b{font-size:21px}}
+
 </style><body><div id="brandSplash" aria-label="Yadav Hotel opening screen"><div class="splash-title">YADAV HOTEL</div><div class="splash-rule"></div><div class="splash-byline">Designed by Sumit Yadav</div></div><header><div class="brand">YADAV HOTEL</div><small>BUSINESS LEDGER</small></header><main>
 <section id="dashboard" class="page active"><div style="display:flex;justify-content:space-between;align-items:center;margin:4px 0 12px"><b>महीने का Dashboard</b><input id="dashMonth" type="month" style="width:auto"></div><div class="card metric section-total green"><div class="history-head"><small>कुल बिक्री</small><button class="history-link" onclick="openHistory('sales')">◷ हिस्ट्री देखें ›</button></div><strong id="mSales">₹0</strong><div class="split-values"><div class="split-box cash-box" onclick="openHistory('sales-cash')"><small>नकद बिक्री · हिस्ट्री ›</small><b id="mSalesCash">₹0</b></div><div class="split-box upi-box" onclick="openHistory('sales-upi')"><small>UPI बिक्री · हिस्ट्री ›</small><b id="mSalesUpi">₹0</b></div></div></div><div class="card metric section-total payment-total"><div class="history-head"><small>कुल भुगतान</small><button class="history-link" onclick="openHistory('payments')">◷ हिस्ट्री देखें ›</button></div><strong id="mPay">₹0</strong><div class="split-values"><div class="split-box cash-box" onclick="openHistory('payments-cash')"><small>नकद भुगतान · हिस्ट्री ›</small><b id="mPayCash">₹0</b></div><div class="split-box upi-box" onclick="openHistory('payments-upi')"><small>UPI भुगतान · हिस्ट्री ›</small><b id="mPayUpi">₹0</b></div></div></div><div class="card metric daily-total"><div class="history-head"><small>नकद खर्च (गल्ले से)</small><button class="history-link" onclick="openHistory('daily-cash')">◷ हिस्ट्री देखें ›</button></div><strong id="mDaily">₹0</strong></div><div class="card metric green section-total" style="margin-top:10px"><div class="history-head"><small>बची रकम</small><button class="history-link" onclick="openHistory('balance')">◷ हिस्ट्री देखें ›</button></div><strong id="mRemain">₹0</strong><div class="split-values"><div class="split-box cash-box" onclick="openHistory('balance-cash')"><small>नकद बचा · हिस्ट्री ›</small><b id="mRemainCash">₹0</b></div><div class="split-box upi-box" onclick="openHistory('balance-upi')"><small>UPI बचा · हिस्ट्री ›</small><b id="mRemainUpi">₹0</b></div></div></div><div class="card metric" style="margin-top:10px"><div class="history-head"><small>वर्कर खर्च (नकद)</small><button class="history-link" onclick="openHistory('worker')">◷ हिस्ट्री देखें ›</button></div><strong id="mWorker">₹0</strong></div><div class="card" style="margin-top:12px"><div style="display:flex;justify-content:space-between;align-items:center"><b>दैनिक बिक्री</b><select id="chartMode" style="width:auto"><option value="week">हफ्ता</option><option value="month">महीना</option></select></div><div id="chart" class="bars"></div><p class="hint">खाली दिन खाली रहेंगे। खम्बे पर टच करके बिक्री देखें।</p></div><div class="card" style="margin-top:12px"><b>महीने का सारांश</b><div id="dashSummary" class="list"></div></div><button class="btn light" style="width:100%;margin-top:12px" onclick="openPayments()">इस महीने के सभी भुगतान देखें</button>
 <div class="card" style="margin-top:12px"><b>डेटा सुरक्षा</b><p class="hint">हर दिन रात 10 बजे के बाद PWA खुली रहने पर, या अगली बार खोलने पर, एक स्थानीय सुरक्षित बैकअप बनेगा। मोबाइल बदलने के लिए JSON बैकअप डाउनलोड करके नए मोबाइल में Restore करें।</p><div class="row"><button class="btn" onclick="downloadBackup()">बैकअप डाउनलोड</button><button class="btn light" onclick="$('restoreFile').click()">बैकअप वापस लाएँ</button></div><input id="restoreFile" type="file" accept=".json,application/json" style="display:none" onchange="restoreBackup(event)"><p id="backupStatus" class="hint">बैकअप स्थिति जाँची जा रही है…</p><button class="btn light" style="width:100%;margin-top:8px" onclick="downloadLocalBackup()">लोकल ऑटो-बैकअप डाउनलोड करें</button><p class="hint">सुरक्षा के लिए Restore से पहले मौजूदा डेटा का अलग बैकअप अपने-आप बनेगा। PWA बंद रहने पर ब्राउज़र रात में अपने-आप नहीं चल सकता; अगली बार खोलने पर छूटा हुआ दैनिक बैकअप बनेगा।</p></div></section>
-<section id="sales" class="page"><h2>बिक्री</h2><div class="card"><div class="field"><label>बिक्री की तारीख (बदल सकते हैं)</label><input id="saleDate" type="date"></div><div class="field"><label>दिन के अंत में गिना हुआ कैश</label><input id="saleCashCounted" type="number" min="0" placeholder="हाथ में बचा कैश"></div><div class="field"><label>UPI बिक्री</label><input id="saleUpi" type="number" min="0" placeholder="₹ UPI बिक्री"></div><div class="total"><span>नकद बिक्री (अपने-आप)</span><b id="saleCashAuto">₹0</b></div><div class="total"><span>कुल बिक्री</span><b id="saleTotal">₹0</b></div><div class="field"><label>दैनिक खर्च जोड़ें</label><div class="row"><input id="expenseName" placeholder="किस चीज का खर्च?"><input id="expenseAmount" type="number" min="0" placeholder="₹ रकम"></div><div class="row" style="margin-top:8px"><select id="expenseCategory"><option>कच्चा माल</option><option>गैस</option><option>तेल</option><option>दुकान</option><option>मरम्मत</option><option>अन्य</option></select><input id="expenseNote" placeholder="नोट (वैकल्पिक)"></div><div class="field"><label>बिल / खर्च की फोटो (वैकल्पिक)</label><input id="expensePhotoFile" type="file" accept="image/*" capture="environment"><small id="expensePhotoStatus" class="hint">फोटो चुनने पर छोटी करके खर्च के साथ सेव होगी।</small></div><div class="row" style="margin-top:8px"><select id="expenseMethod"><option>नकद</option><option>UPI</option></select><button class="btn light" type="button" onclick="addDailyExpense()">+ नया खर्च जोड़ें</button></div></div><div id="expenseDraftList" class="list"></div><div class="total"><span>कुल दैनिक खर्च</span><b id="expenseTotal">₹0</b></div><div class="field"><label>वर्कर खर्च (नकद)</label><input id="saleWorker" type="number" min="0" placeholder="₹ वर्कर भुगतान"></div><div class="total"><span>बची रकम</span><b id="saleRemain">₹0</b></div><button class="btn" style="width:100%" onclick="saveSale()">बिक्री सेव करें</button><p class="hint">नकद बिक्री = गिना हुआ कैश + नकद दैनिक खर्च + वर्कर खर्च। UPI बिक्री अलग दर्ज करें। खर्च दिनभर जोड़ते रहें; सभी एंट्री बिक्री सेव करते समय सेव होंगी।</p></div><h3>पुरानी दैनिक बिक्री</h3><div id="saleList" class="list"></div></section>
-<section id="payments" class="page"><h2>पेमेंट</h2><div class="card"><div class="field"><label>दुकानदार का नाम</label><select id="paySupplier"></select></div><div class="row"><input id="newSupplier" placeholder="नया दुकानदार"><button class="btn light" onclick="addSupplier()">+ जोड़ें</button></div><div class="field"><label>तारीख</label><input id="payDate" type="date"></div><div class="field"><label>भुगतान राशि</label><input id="payAmount" type="number" min="0" placeholder="₹ राशि"></div><div class="field"><label>माध्यम</label><select id="payMethod"><option>नकद</option><option>UPI</option></select></div><div class="field"><label>विवरण</label><input id="payNote" placeholder="जैसे आलू, सब्जी, तेल"></div><button class="btn" style="width:100%" onclick="savePayment()">भुगतान सेव करें</button></div><h3>भुगतान हिस्ट्री</h3><div id="payList" class="list"></div><div class="card" style="margin-top:12px"><b>दुकानदारवार भुगतान</b><div id="supplierChart" class="list"></div></div></section>
+<section id="sales" class="page"><h2>बिक्री</h2><div class="card"><div class="field"><label>बिक्री की तारीख (बदल सकते हैं)</label><input id="saleDate" type="date"></div><div class="field"><label>दिन के अंत में गिना हुआ कैश</label><input id="saleCashCounted" type="number" min="0" placeholder="हाथ में बचा कैश"></div><div class="field"><label>UPI बिक्री</label><input id="saleUpi" type="number" min="0" placeholder="₹ UPI बिक्री"></div><div class="total"><span>नकद बिक्री (अपने-आप)</span><b id="saleCashAuto">₹0</b></div><div class="total"><span>कुल बिक्री</span><b id="saleTotal">₹0</b></div><div class="field"><label>दैनिक खर्च जोड़ें</label><div class="row"><input id="expenseName" placeholder="किस चीज का खर्च?"><input id="expenseAmount" type="number" min="0" placeholder="₹ रकम"></div><div class="row" style="margin-top:8px"><select id="expenseCategory"><option>कच्चा माल</option><option>गैस</option><option>तेल</option><option>दुकान</option><option>मरम्मत</option><option>अन्य</option></select><input id="expenseNote" placeholder="नोट (वैकल्पिक)"></div><div class="row" style="margin-top:8px"><select id="expenseMethod"><option>नकद</option><option>UPI</option></select><button class="btn light" type="button" onclick="addDailyExpense()">+ नया खर्च जोड़ें</button></div></div><div id="expenseDraftList" class="list"></div><div class="total"><span>कुल दैनिक खर्च</span><b id="expenseTotal">₹0</b></div><div class="field"><label>वर्कर खर्च (नकद)</label><input id="saleWorker" type="number" min="0" placeholder="₹ वर्कर भुगतान"></div><div class="total"><span>बची रकम</span><b id="saleRemain">₹0</b></div><button class="btn" style="width:100%" onclick="saveSale()">बिक्री सेव करें</button><p class="hint">नकद बिक्री = गिना हुआ कैश + नकद दैनिक खर्च + वर्कर खर्च। UPI बिक्री अलग दर्ज करें। खर्च दिनभर जोड़ते रहें; सभी एंट्री बिक्री सेव करते समय सेव होंगी।</p></div><h3>बिक्री हिस्ट्री</h3><div id="saleList" class="list"></div></section>
+<section id="payments" class="page"><h2>पेमेंट</h2><div class="card"><div class="field"><label>दुकानदार का नाम</label><select id="paySupplier"></select></div><div class="row"><input id="newSupplier" placeholder="नया दुकानदार"><button class="btn light" onclick="addSupplier()">+ जोड़ें</button></div><div class="field"><label>तारीख</label><input id="payDate" type="date"></div><div class="field"><label>भुगतान राशि</label><input id="payAmount" type="number" min="0" placeholder="₹ राशि"></div><div class="field"><label>माध्यम</label><select id="payMethod"><option>नकद</option><option>UPI</option></select></div><div class="field"><label>विवरण</label><input id="payNote" placeholder="जैसे आलू, सब्जी, तेल"></div>
+<div class="field"><label>बिल / रसीद की फोटो (वैकल्पिक)</label>
+<input id="payPhotoFile" type="file" accept="image/*" capture="environment">
+<small id="payPhotoStatus" class="hint">फोटो चुनें; सेव करने से पहले छोटी की जाएगी।</small></div><button class="btn" style="width:100%" onclick="savePayment()">भुगतान सेव करें</button></div><h3>भुगतान हिस्ट्री</h3><div id="payList" class="list"></div><div class="card" style="margin-top:12px"><b>दुकानदारवार भुगतान</b><div id="supplierChart" class="list"></div></div></section>
 <section id="staff" class="page"><h2>कर्मचारी</h2><div class="card"><div class="field"><label>कर्मचारी का नाम</label><input id="staffName" placeholder="नाम लिखें"></div><div class="field"><label>रोज की मजदूरी</label><input id="staffRate" type="number" placeholder="₹"></div><button class="btn light" style="width:100%" onclick="addStaff()">कर्मचारी जोड़ें</button></div><h3>कर्मचारी सूची</h3><div id="staffList" class="list"></div><div class="card" style="margin-top:12px"><b>उपस्थिति कैलेंडर</b><div class="field"><label>कर्मचारी चुनें</label><select id="attendanceStaff" onchange="renderAttendanceCalendar()"></select></div><div class="row"><input id="attendanceMonth" type="month" onchange="renderAttendanceCalendar()"><input id="attendanceDate" type="date" onchange="selectAttendanceDate()"></div><div id="attendanceCalendar" class="list"></div><div id="attendanceActions" class="row" style="margin-top:8px"><button class="btn" onclick="markAttendance('Present')">Present</button><button class="btn light" onclick="markAttendance('Absent')">Absent</button></div><p class="hint">जिस तारीख की एंट्री नहीं है वहाँ • दिखेगा। केवल Present/Absent हैं; Half Day या ऑटो वेतन गणना नहीं है। मजदूरी/वेतन खर्च बिक्री के खर्च में अलग दर्ज करें।</p></div><p class="hint">यह कर्मचारी रजिस्टर अलग रहेगा। Dashboard का वर्कर खर्च दैनिक बिक्री में दर्ज रकम से आएगा, कर्मचारी रजिस्टर से दोबारा नहीं घटेगा।</p></section>
 <section id="reports" class="page"><h2>रिपोर्ट</h2><div class="card"><div class="field"><label>महीना</label><input id="reportMonth" type="month"></div><div id="reportData" class="list"></div></div>
 <div class="card" style="margin-top:12px"><b>मासिक खर्च और अनुमानित मुनाफा</b><p class="hint">कुल बिक्री का बँटवारा: दुकानदार भुगतान, दैनिक खर्च, वर्कर खर्च और बची रकम</p><div id="profitPie" style="display:flex;flex-direction:column;align-items:center;gap:14px;padding:12px 0"><div id="profitDonut" style="width:190px;height:190px;border-radius:50%;background:conic-gradient(#16a34a 0 100%);position:relative;display:grid;place-items:center"><div style="width:112px;height:112px;border-radius:50%;background:white;display:flex;flex-direction:column;align-items:center;justify-content:center"><small style="color:#64748b">कुल बिक्री</small><b id="pieSales" style="font-size:18px;color:#14251b">₹0</b></div></div><div id="pieLegend" class="list" style="width:100%"></div></div><div class="item"><span><b>अनुमानित शुद्ध मुनाफा</b><small>दर्ज खर्च घटाने के बाद</small></span><b id="netProfit">₹0</b></div><div class="item"><span>मुनाफा प्रतिशत</span><b id="netMargin">0%</b></div></div>
 <div class="card" style="margin-top:12px"><b>रिपोर्ट एक्सपोर्ट</b><div class="row" style="margin-top:8px"><button class="btn" onclick="exportReportCSV()">Excel / CSV डाउनलोड</button><button class="btn light" onclick="window.print()">PDF / Print</button></div><p class="hint">CSV फाइल Excel में खुलेगी। PDF के लिए Print में Save as PDF चुनें।</p></div><div class="card" style="margin-top:12px"><b>साप्ताहिक बिक्री</b><div id="weekCompare" class="list"></div></div><div class="card" style="margin-top:12px"><b>दुकानदारवार भुगतान प्रतिशत</b><div id="reportSuppliers" class="list"></div></div></section></main>
 <nav class="tabs"><button class="active" data-page="dashboard"><b>⌂</b>डैशबोर्ड</button><button data-page="sales"><b>＋</b>बिक्री</button><button data-page="payments"><b>₹</b>पेमेंट</button><button data-page="staff"><b>♙</b>कर्मचारी</button><button data-page="reports"><b>▥</b>रिपोर्ट</button></nav><div id="modal" class="modal" onclick="if(event.target.id==='modal')closeModal()"><div class="sheet"><div class="sheethead"><b id="modalTitle"></b><button class="x" onclick="closeModal()">×</button></div><div id="modalBody"></div></div></div>
 <script>
-const K='yadav_hotel_ledger_v1_new';let db;try{db=JSON.parse(localStorage.getItem(K)||'{"sales":[],"payments":[],"suppliers":[],"staff":[]}')}catch(e){db={sales:[],payments:[],suppliers:[],staff:[]}}db.sales=Array.isArray(db.sales)?db.sales:[];db.payments=Array.isArray(db.payments)?db.payments:[];db.suppliers=Array.isArray(db.suppliers)?db.suppliers:[];db.staff=Array.isArray(db.staff)?db.staff:[];db.expenses=db.expenses||[];const $=x=>document.getElementById(x),today=()=>new Date().toISOString().slice(0,10),mn=()=>today().slice(0,7),money=n=>'₹'+(+n||0).toLocaleString('en-IN'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function persist(){localStorage.setItem(K,JSON.stringify(db));render()}
+const K='yadav_hotel_ledger_v1_new';let db;try{db=JSON.parse(localStorage.getItem(K)||'{"sales":[],"payments":[],"suppliers":[],"staff":[]}')}catch(e){db={sales:[],payments:[],suppliers:[],staff:[]}}db.sales=Array.isArray(db.sales)?db.sales:[];db.payments=Array.isArray(db.payments)?db.payments:[];db.suppliers=Array.isArray(db.suppliers)?db.suppliers:[];db.staff=Array.isArray(db.staff)?db.staff:[];db.expenses=db.expenses||[];const $=x=>document.getElementById(x),today=()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')},mn=()=>today().slice(0,7),money=n=>'₹'+(+n||0).toLocaleString('en-IN'),esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));function persist(){localStorage.setItem(K,JSON.stringify(db));render()}
 function downloadBackup(){const payload={app:'Yadav Hotel Ledger',version:1,exportedAt:new Date().toISOString(),data:db};const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});const url=URL.createObjectURL(blob);const a=document.createElement('a');a.href=url;a.download='Yadav-Hotel-Ledger-Backup-'+today()+'.json';document.body.appendChild(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),1000);alert('बैकअप डाउनलोड शुरू हो गया। Downloads फोल्डर में JSON फाइल देखें।')}
 function restoreBackup(event){const file=event.target.files&&event.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{try{const parsed=JSON.parse(reader.result);const incoming=parsed.data||parsed;if(!incoming||!Array.isArray(incoming.sales)||!Array.isArray(incoming.payments)||!Array.isArray(incoming.suppliers)||!Array.isArray(incoming.staff))throw new Error('गलत बैकअप फाइल');if(!confirm('इस बैकअप से मौजूदा Ledger की सभी एंट्री बदल जाएँगी। पहले मौजूदा डेटा का बैकअप ले लिया है? Restore करें?'))return;db={sales:incoming.sales,payments:incoming.payments,suppliers:incoming.suppliers,staff:incoming.staff,expenses:incoming.expenses||[]};localStorage.setItem(K,JSON.stringify(db));render();alert('बैकअप सफलतापूर्वक वापस आ गया।')}catch(e){alert('बैकअप नहीं खुला। सही Yadav Hotel Ledger JSON फाइल चुनें।')}finally{$('restoreFile').value=''}};reader.readAsText(file)}function expList(x){return Array.isArray(x.expenses)?x.expenses:[]}function cashExp(x){return expList(x).length?expList(x).filter(e=>e.method==='नकद').reduce((a,e)=>a+(+e.amount||0),0):(+x.expense||0)}function upiExp(x){return expList(x).filter(e=>e.method==='UPI').reduce((a,e)=>a+(+e.amount||0),0)}function cashSales(x){return x.cashCounted!==undefined?(+x.cashCounted||0)+cashExp(x)+(+x.worker||0):(+x.cash||0)}function calc(x){let c=cashSales(x),u=+x.upi||0,total=c+u;return{cash:c,upi:u,total,remainCash:(x.cashCounted!==undefined?(+x.cashCounted||0):c-(+x.expense||0)-(+x.worker||0)),remainUpi:u-upiExp(x),remain:c+u-cashExp(x)-upiExp(x)-(+x.worker||0)}}function rows(m){return db.sales.filter(x=>x.date.startsWith(m))}function pays(m){return db.payments.filter(x=>x.date.startsWith(m))}
 function page(p){document.querySelectorAll('.page').forEach(x=>x.classList.toggle('active',x.id===p));document.querySelectorAll('.tabs button').forEach(x=>x.classList.toggle('active',x.dataset.page===p));render();scrollTo(0,0)}document.querySelectorAll('.tabs button').forEach(b=>b.onclick=()=>page(b.dataset.page));['dashMonth','reportMonth','chartMode'].forEach(id=>$(id).onchange=render);let expenseDraft=[];const DRAFT_KEY='yadav_hotel_sale_draft_v2';function saveSaleFormDraft(){try{localStorage.setItem(DRAFT_KEY,JSON.stringify({date:$('saleDate').value,cashCounted:$('saleCashCounted').value,upi:$('saleUpi').value,worker:$('saleWorker').value,items:expenseDraft}))}catch(e){}}['saleCashCounted','saleUpi','saleWorker'].forEach(id=>$(id).oninput=()=>{preview();saveSaleFormDraft()});$('saleDate').onchange=saveSaleFormDraft;function preview(){let ce=expenseDraft.filter(e=>e.method==='नकद').reduce((a,e)=>a+e.amount,0),ue=expenseDraft.filter(e=>e.method==='UPI').reduce((a,e)=>a+e.amount,0),cash=(+$('saleCashCounted').value||0)+ce+(+$('saleWorker').value||0),upi=+$('saleUpi').value||0;$('saleCashAuto').textContent=money(cash);$('saleTotal').textContent=money(cash+upi);$('expenseTotal').textContent=money(ce+ue);$('saleRemain').textContent=money((+$('saleCashCounted').value||0)+(upi-ue));}function renderExpenseDraft(){ $('expenseDraftList').innerHTML=expenseDraft.map((e,i)=>`<div class="item"><span><b>${esc(e.name)}</b><small>${e.method} · ${money(e.amount)}</small></span><span class="actions"><button class="btn light" onclick="removeDailyExpense(${i})">हटाएँ</button></span></div>`).join('')||'<div class="hint">अभी कोई खर्च नहीं जोड़ा</div>';preview()}function saveExpenseDraft(){localStorage.setItem('yadav_hotel_expense_draft',JSON.stringify({date:$('saleDate').value,items:expenseDraft}))}function addDailyExpense(){let name=$('expenseName').value.trim(),amount=+$('expenseAmount').value||0,method=$('expenseMethod').value;if(!name||amount<=0)return alert('खर्च का नाम और सही रकम भरें');expenseDraft.push({id:Date.now()+Math.random(),name,amount,method});$('expenseName').value='';$('expenseAmount').value='';saveExpenseDraft();saveSaleFormDraft();renderExpenseDraft()}function removeDailyExpense(i){expenseDraft.splice(i,1);saveExpenseDraft();saveSaleFormDraft();renderExpenseDraft()}
@@ -354,7 +412,7 @@ function openStaffTxnForm(staffId,kind,txnId=null){
   const st=db.staff.find(x=>String(x.id)===String(staffId));if(!st)return;
   const arr=kind==='advance'?st.advances:st.deposits;const old=txnId===null?null:arr.find(x=>String(x.id)===String(txnId));
   const label=kind==='advance'?'एडवांस':'जमा';
-  modal((old?'एंट्री बदलें: ':'नई एंट्री: ')+label,`<div class="field"><label>रकम (₹)</label><input id="staffTxnAmount" type="number" min="1" inputmode="numeric" value="${old?Number(old.amount):''}" placeholder="रकम लिखें"></div><div class="field"><label>जिस तारीख की एंट्री है</label><input id="staffTxnDate" type="date" value="${old?esc(old.date):today()}"></div><button class="btn" style="width:100%" onclick="saveStaffTxn(${JSON.stringify(String(st.id))},'${kind}',${txnId===null?'null':JSON.stringify(String(txnId))})">${old?'बदलाव सेव करें':'एंट्री सेव करें'}</button>`);
+  modal((old?'एंट्री बदलें: ':'नई एंट्री: ')+label,`<div class="staff-txn-form"><p class="staff-txn-form-note">${esc(st.name)} · ${label} की रकम और तारीख एक साथ भरें</p><div class="field"><label>रकम (₹)</label><input id="staffTxnAmount" type="number" min="1" step="1" inputmode="numeric" value="${old?Number(old.amount):''}" placeholder="रकम लिखें"></div><div class="field"><label>तारीख</label><input id="staffTxnDate" type="date" value="${old?esc(old.date):today()}" max="${today()}"></div><button class="btn" style="width:100%" onclick="saveStaffTxn(${JSON.stringify(String(st.id))},'${kind}',${txnId===null?'null':JSON.stringify(String(txnId))})">${old?'बदलाव सेव करें':'एंट्री सेव करें'}</button></div>`);
 }
 function saveStaffTxn(staffId,kind,txnId){
   const st=db.staff.find(x=>String(x.id)===String(staffId));if(!st)return;
@@ -376,7 +434,7 @@ function renderStaffLedger(staffId,month){
   const monthD=st.deposits.filter(x=>String(x.date||'').startsWith(selected)).reduce((z,x)=>z+(+x.amount||0),0);
   const allA=st.advances.reduce((z,x)=>z+(+x.amount||0),0),allD=st.deposits.reduce((z,x)=>z+(+x.amount||0),0);
   const table=(items,kind)=>items.filter(x=>String(x.date||'').startsWith(selected)).sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>`<tr><td>${esc(x.date||'')}</td><td>${money(x.amount)}</td><td><div class="staff-txn-actions"><button class="btn light" onclick="editStaffTxn(${JSON.stringify(String(st.id))},'${kind}',${JSON.stringify(String(x.id))})">Edit</button><button class="btn red" onclick="deleteStaffTxn(${JSON.stringify(String(st.id))},'${kind}',${JSON.stringify(String(x.id))})">हटाएँ</button></div></td></tr>`).join('')||'<tr><td colspan="3">इस महीने कोई एंट्री नहीं</td></tr>';
-  modal(st.name+' — जमा / एडवांस',`<div class="staff-ledger-summary"><div><small>कुल जमा</small><b>${money(allD)}</b></div><div><small>कुल एडवांस</small><b>${money(allA)}</b></div><div><small>बकाया (जमा − एडवांस)</small><b>${money(allD-allA)}</b></div></div><div class="staff-month-head"><b>मासिक हिसाब</b><input id="staffLedgerMonth" type="month" value="${selected}" onchange="renderStaffLedger(${JSON.stringify(String(st.id))},this.value)"></div><div class="staff-ledger-summary"><div><small>इस महीने जमा</small><b>${money(monthD)}</b></div><div><small>इस महीने एडवांस</small><b>${money(monthA)}</b></div><div><small>महीने का अंतर</small><b>${money(monthD-monthA)}</b></div></div><h3>जमा</h3><table class="staff-ledger-table"><thead><tr><th>तारीख</th><th>रकम</th><th>कार्रवाई</th></tr></thead><tbody>${table(st.deposits,'deposits')}</tbody></table><h3>एडवांस</h3><table class="staff-ledger-table"><thead><tr><th>तारीख</th><th>रकम</th><th>कार्रवाई</th></tr></thead><tbody>${table(st.advances,'advances')}</tbody></table><div class="row"><button class="btn" onclick="openStaffTxnForm(${JSON.stringify(String(st.id))},'deposit')">+ जमा जोड़ें</button><button class="btn light" onclick="openStaffTxnForm(${JSON.stringify(String(st.id))},'advance')">+ एडवांस जोड़ें</button></div>`);
+  modal(st.name+' — जमा / एडवांस',`<div class="staff-ledger-summary staff-ledger-top"><div><small>कुल एडवांस</small><b>${money(allA)}</b></div><div><small>बकाया (जमा − एडवांस)</small><b>${money(allD-allA)}</b></div></div><div class="staff-month-head"><b>मासिक हिसाब</b><input id="staffLedgerMonth" type="month" value="${selected}" onchange="renderStaffLedger(${JSON.stringify(String(st.id))},this.value)"></div><div class="staff-ledger-summary"><div><small>इस महीने जमा</small><b>${money(monthD)}</b></div><div><small>इस महीने एडवांस</small><b>${money(monthA)}</b></div><div><small>महीने का अंतर</small><b>${money(monthD-monthA)}</b></div></div><h3>जमा</h3><table class="staff-ledger-table"><thead><tr><th>तारीख</th><th>रकम</th><th>कार्रवाई</th></tr></thead><tbody>${table(st.deposits,'deposits')}</tbody></table><h3>एडवांस</h3><table class="staff-ledger-table"><thead><tr><th>तारीख</th><th>रकम</th><th>कार्रवाई</th></tr></thead><tbody>${table(st.advances,'advances')}</tbody></table><div class="row"><button class="btn" onclick="openStaffTxnForm(${JSON.stringify(String(st.id))},'deposit')">+ जमा जोड़ें</button><button class="btn light" onclick="openStaffTxnForm(${JSON.stringify(String(st.id))},'advance')">+ एडवांस जोड़ें</button></div>`);
 }
 // Expense photo support: compress images before storing them in the existing expense record.
 let pendingExpensePhoto='';
@@ -425,6 +483,61 @@ header{box-shadow:0 8px 24px rgba(5,78,47,.12)}
 .barcol{cursor:pointer;touch-action:manipulation}
 .barcol:focus-visible{outline:2px solid var(--gold);border-radius:8px}
 .backup-ok{color:#087443;font-weight:700}
+
+
+/* YADAV HOTEL — premium modern white dashboard refresh */
+:root{--g:#08784b;--p:#eaf6ef;--bg:#f5f8f6;--ink:#14251c;--muted:#718078;--line:#e4ece7;--gold:#c6a15b}
+html{background:#f5f8f6;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 92% 0%,#e8f5ed 0,transparent 34%),#f5f8f6;color:#14251c;letter-spacing:-.12px}
+header{position:relative;isolation:isolate;padding:22px 20px 23px;background:linear-gradient(118deg,#06472f 0%,#08784b 58%,#0c9660 100%);color:#fff;border:0;border-radius:0 0 30px 30px;box-shadow:0 12px 30px rgba(4,75,46,.18);overflow:hidden}
+header:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-72px;top:-105px;border:1px solid rgba(255,255,255,.19);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.045),0 0 0 38px rgba(255,255,255,.035)}
+header:after{content:"";position:absolute;z-index:-1;width:88px;height:88px;right:25px;bottom:-54px;border-radius:50%;background:rgba(255,255,255,.08)}
+header .brand{font-size:25px;font-weight:900;letter-spacing:1.15px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.12)}
+header small{margin-top:6px;color:#e4f3e9;font-size:12px;letter-spacing:1.45px;font-weight:650}
+main{max-width:680px;padding:19px 15px calc(112px + env(safe-area-inset-bottom))}
+h2{font-size:22px;font-weight:850;letter-spacing:-.65px}
+h3{font-size:18px;font-weight:800;letter-spacing:-.35px}
+#dashboard.active>div:first-child{padding:4px 2px 7px;align-items:center!important}
+#dashboard.active>div:first-child>b{font-size:21px;font-weight:900;letter-spacing:-.65px;color:#173328}
+#dashboard #dashMonth{border:1px solid #dce9e1;background:#fff;border-radius:15px;box-shadow:0 4px 14px rgba(24,66,43,.055);font-weight:650;color:#244235;min-height:48px}
+.card,.item{border:1px solid #e5eee8;border-radius:22px;box-shadow:0 8px 22px rgba(24,66,43,.055),0 1px 3px rgba(24,66,43,.035)}
+#dashboard .card.metric.section-total{padding:20px 18px;border-radius:25px;box-shadow:0 10px 25px rgba(24,66,43,.075);border:1px solid #e1ece5;position:relative;overflow:hidden}
+#dashboard .card.metric.section-total:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#08784b,#49b77f,#c6a15b);opacity:.95}
+#dashboard .card.metric.section-total:after{content:"";position:absolute;right:-34px;top:20px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#eaf6ef 0 42%,rgba(234,246,239,.42) 43% 65%,transparent 66%);pointer-events:none}
+#dashboard .section-total>small{font-size:15px;font-weight:800;color:#63756b}
+#dashboard .section-total>strong{font-size:36px;font-weight:900;letter-spacing:-1.1px;color:#08784b;margin:9px 0 17px}
+#dashboard .history-head{position:relative;z-index:1}
+#dashboard .history-link{background:#f7fbf8;border:1px solid #dcebe1;color:#08784b;border-radius:999px;padding:10px 13px;font-size:13px;font-weight:800;box-shadow:0 2px 7px rgba(8,120,75,.045)}
+#dashboard .split-box{position:relative;z-index:1;border-radius:17px;padding:13px 14px;min-height:76px;border:1px solid #e3ece6;box-shadow:inset 0 1px 0 rgba(255,255,255,.9);transition:transform .15s ease,box-shadow .15s ease}
+#dashboard .split-box:active{transform:scale(.98);box-shadow:0 2px 8px rgba(8,70,43,.08)}
+#dashboard .split-box.cash-box{background:linear-gradient(145deg,#f1f8f3,#eaf4ed);border-color:#dcebe1}
+#dashboard .split-box.upi-box{background:linear-gradient(145deg,#f2f6fc,#eaf0fa);border-color:#dfe7f3}
+#dashboard .split-box small{font-size:13px;font-weight:750;color:#66776d}
+#dashboard .split-box b{font-size:23px;font-weight:900;letter-spacing:-.5px;color:#1a2b22}
+#dashboard .card.metric:not(.section-total){border-radius:23px;padding:18px 18px;background:linear-gradient(145deg,#fff,#fbfdfb);box-shadow:0 8px 22px rgba(24,66,43,.055)}
+#dashboard .card.metric:not(.section-total)>strong{font-size:34px;font-weight:900;letter-spacing:-.8px;color:#173c2b}
+#dashboard>.card:not(.metric){border-radius:24px;padding:18px;background:#fff;box-shadow:0 8px 22px rgba(24,66,43,.055)}
+#dashboard #chart{height:180px}
+#dashboard .bars{gap:8px;padding:14px 5px 0;height:190px}
+#dashboard .bars .bar{width:58%;border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,#37b77d 0%,#08784b 100%);box-shadow:0 3px 8px rgba(8,120,75,.15)}
+#dashboard .bars .barcol small{font-size:11px;font-weight:650;color:#718078}
+input,select{border:1px solid #dfe9e3;border-radius:14px;background:#fff;box-shadow:0 2px 7px rgba(24,66,43,.025);color:#20372b;min-height:48px;padding:12px 14px}
+input:focus,select:focus{outline:3px solid rgba(8,120,75,.12);border-color:#70b894}
+.btn{border-radius:14px;background:linear-gradient(135deg,#08784b,#0b9660);box-shadow:0 5px 12px rgba(8,120,75,.16);font-weight:800;letter-spacing:.05px}
+.btn.light,.light{background:#eaf6ef;color:#08784b;box-shadow:none;border:1px solid #dcebe1}
+.btn.red,.red{background:#fff1f0;color:#b94a45;box-shadow:none}
+.item{padding:13px 14px;background:#fff}
+.tabs{background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #e4ece7;box-shadow:0 -8px 28px rgba(20,55,36,.09);padding:9px 3px calc(9px + env(safe-area-inset-bottom));}
+.tabs button{border-radius:14px;margin:0 3px;padding:5px 1px;color:#7b8981;font-size:12px;font-weight:750;transition:background .15s ease,color .15s ease}
+.tabs button b{font-size:22px;margin-bottom:3px}
+.tabs button.active{background:#eaf6ef;color:#08784b}
+.sheet{border-radius:26px 26px 0 0;box-shadow:0 -12px 38px rgba(10,40,25,.18);border:1px solid #e5eee8}
+.sheethead{padding:7px 0 14px}
+.sheethead:before{content:"";position:absolute;top:-8px;left:calc(50% - 20px);width:40px;height:4px;border-radius:9px;background:#d8e3dc}
+.pill{font-weight:750;padding:5px 10px}
+.history-summary,.staff-ledger-summary>div{border-radius:16px}
+@media(max-width:390px){header{padding:20px 17px 21px}header .brand{font-size:23px}main{padding-left:12px;padding-right:12px}#dashboard .section-total>strong{font-size:32px}#dashboard .split-box{padding:11px 10px}#dashboard .split-box b{font-size:21px}}
+
 </style>
 
 <style>
@@ -433,9 +546,496 @@ body{background:var(--bg);color:var(--ink)}header{background:#fff;color:var(--in
 .card,.sheet{background:#fff;border:1px solid #e9efeb;border-radius:20px;box-shadow:0 8px 24px rgba(25,55,39,.065),0 2px 6px rgba(25,55,39,.03)}.item{background:#fff;border:1px solid #edf1ee;border-radius:14px}.btn{border-radius:13px}.att-day{box-shadow:0 2px 6px rgba(25,55,39,.04)}
 #brandSplash{position:fixed;inset:0;z-index:99999;background:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:17px;transition:opacity .45s ease,visibility .45s ease}#brandSplash.hide{opacity:0;visibility:hidden;pointer-events:none}.splash-title{font-size:clamp(32px,9vw,48px);font-weight:900;letter-spacing:2px;color:#087443}.splash-rule{height:3px;width:62px;border-radius:9px;background:#c9a34c}.splash-byline{font-size:15px;letter-spacing:.3px;color:#59665f;font-weight:600}
 .staff-ledger-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:12px 0}.staff-ledger-summary>div{background:#f4f8f5;border:1px solid #e5eee8;border-radius:14px;padding:11px 9px;min-width:0}.staff-ledger-summary small{display:block;color:#718078;font-size:11px}.staff-ledger-summary b{display:block;margin-top:5px;font-size:17px;color:#087443;overflow-wrap:anywhere}.staff-ledger-table{width:100%;border-collapse:collapse;margin:8px 0 16px;font-size:13px}.staff-ledger-table th,.staff-ledger-table td{padding:10px 7px;border-bottom:1px solid #edf1ee;text-align:left}.staff-ledger-table th{background:#f7faf8;color:#65736b;font-weight:700}.staff-ledger-table td:last-child,.staff-ledger-table th:last-child{text-align:right}.staff-month-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:12px 0}.staff-month-head input{max-width:155px}.staff-txn-actions{display:flex;gap:6px;justify-content:flex-end}.staff-txn-actions button{padding:5px 8px;font-size:11px}
+
+.staff-ledger-top{grid-template-columns:repeat(2,minmax(0,1fr))}.staff-ledger-top>div:first-child{background:#f0f6ff;border-color:#dce8f7}.staff-ledger-top>div:last-child{background:#edf8f1;border-color:#d8eddf}.staff-ledger-table{display:table;width:100%;table-layout:auto}.staff-ledger-table td{vertical-align:middle}.staff-ledger-table td:nth-child(2){font-weight:800;color:#087443;white-space:nowrap}.staff-txn-form-note{font-size:12px;color:#718078;margin:2px 0 12px}.staff-txn-form .field{margin:13px 0}.staff-txn-form input{font-size:17px;min-height:50px}.staff-txn-form .btn{min-height:48px}.staff-month-head input{min-height:42px}
+
+
+/* YADAV HOTEL — premium modern white dashboard refresh */
+:root{--g:#08784b;--p:#eaf6ef;--bg:#f5f8f6;--ink:#14251c;--muted:#718078;--line:#e4ece7;--gold:#c6a15b}
+html{background:#f5f8f6;scroll-behavior:smooth}
+body{background:radial-gradient(ellipse at 92% 0%,#e8f5ed 0,transparent 34%),#f5f8f6;color:#14251c;letter-spacing:-.12px}
+header{position:relative;isolation:isolate;padding:22px 20px 23px;background:linear-gradient(118deg,#06472f 0%,#08784b 58%,#0c9660 100%);color:#fff;border:0;border-radius:0 0 30px 30px;box-shadow:0 12px 30px rgba(4,75,46,.18);overflow:hidden}
+header:before{content:"";position:absolute;z-index:-1;width:210px;height:210px;right:-72px;top:-105px;border:1px solid rgba(255,255,255,.19);border-radius:50%;box-shadow:0 0 0 18px rgba(255,255,255,.045),0 0 0 38px rgba(255,255,255,.035)}
+header:after{content:"";position:absolute;z-index:-1;width:88px;height:88px;right:25px;bottom:-54px;border-radius:50%;background:rgba(255,255,255,.08)}
+header .brand{font-size:25px;font-weight:900;letter-spacing:1.15px;color:#fff;text-shadow:0 2px 8px rgba(0,0,0,.12)}
+header small{margin-top:6px;color:#e4f3e9;font-size:12px;letter-spacing:1.45px;font-weight:650}
+main{max-width:680px;padding:19px 15px calc(112px + env(safe-area-inset-bottom))}
+h2{font-size:22px;font-weight:850;letter-spacing:-.65px}
+h3{font-size:18px;font-weight:800;letter-spacing:-.35px}
+#dashboard.active>div:first-child{padding:4px 2px 7px;align-items:center!important}
+#dashboard.active>div:first-child>b{font-size:21px;font-weight:900;letter-spacing:-.65px;color:#173328}
+#dashboard #dashMonth{border:1px solid #dce9e1;background:#fff;border-radius:15px;box-shadow:0 4px 14px rgba(24,66,43,.055);font-weight:650;color:#244235;min-height:48px}
+.card,.item{border:1px solid #e5eee8;border-radius:22px;box-shadow:0 8px 22px rgba(24,66,43,.055),0 1px 3px rgba(24,66,43,.035)}
+#dashboard .card.metric.section-total{padding:20px 18px;border-radius:25px;box-shadow:0 10px 25px rgba(24,66,43,.075);border:1px solid #e1ece5;position:relative;overflow:hidden}
+#dashboard .card.metric.section-total:before{content:"";position:absolute;inset:0 0 auto;height:5px;background:linear-gradient(90deg,#08784b,#49b77f,#c6a15b);opacity:.95}
+#dashboard .card.metric.section-total:after{content:"";position:absolute;right:-34px;top:20px;width:112px;height:112px;border-radius:50%;background:radial-gradient(circle,#eaf6ef 0 42%,rgba(234,246,239,.42) 43% 65%,transparent 66%);pointer-events:none}
+#dashboard .section-total>small{font-size:15px;font-weight:800;color:#63756b}
+#dashboard .section-total>strong{font-size:36px;font-weight:900;letter-spacing:-1.1px;color:#08784b;margin:9px 0 17px}
+#dashboard .history-head{position:relative;z-index:1}
+#dashboard .history-link{background:#f7fbf8;border:1px solid #dcebe1;color:#08784b;border-radius:999px;padding:10px 13px;font-size:13px;font-weight:800;box-shadow:0 2px 7px rgba(8,120,75,.045)}
+#dashboard .split-box{position:relative;z-index:1;border-radius:17px;padding:13px 14px;min-height:76px;border:1px solid #e3ece6;box-shadow:inset 0 1px 0 rgba(255,255,255,.9);transition:transform .15s ease,box-shadow .15s ease}
+#dashboard .split-box:active{transform:scale(.98);box-shadow:0 2px 8px rgba(8,70,43,.08)}
+#dashboard .split-box.cash-box{background:linear-gradient(145deg,#f1f8f3,#eaf4ed);border-color:#dcebe1}
+#dashboard .split-box.upi-box{background:linear-gradient(145deg,#f2f6fc,#eaf0fa);border-color:#dfe7f3}
+#dashboard .split-box small{font-size:13px;font-weight:750;color:#66776d}
+#dashboard .split-box b{font-size:23px;font-weight:900;letter-spacing:-.5px;color:#1a2b22}
+#dashboard .card.metric:not(.section-total){border-radius:23px;padding:18px 18px;background:linear-gradient(145deg,#fff,#fbfdfb);box-shadow:0 8px 22px rgba(24,66,43,.055)}
+#dashboard .card.metric:not(.section-total)>strong{font-size:34px;font-weight:900;letter-spacing:-.8px;color:#173c2b}
+#dashboard>.card:not(.metric){border-radius:24px;padding:18px;background:#fff;box-shadow:0 8px 22px rgba(24,66,43,.055)}
+#dashboard #chart{height:180px}
+#dashboard .bars{gap:8px;padding:14px 5px 0;height:190px}
+#dashboard .bars .bar{width:58%;border-radius:10px 10px 3px 3px;background:linear-gradient(180deg,#37b77d 0%,#08784b 100%);box-shadow:0 3px 8px rgba(8,120,75,.15)}
+#dashboard .bars .barcol small{font-size:11px;font-weight:650;color:#718078}
+input,select{border:1px solid #dfe9e3;border-radius:14px;background:#fff;box-shadow:0 2px 7px rgba(24,66,43,.025);color:#20372b;min-height:48px;padding:12px 14px}
+input:focus,select:focus{outline:3px solid rgba(8,120,75,.12);border-color:#70b894}
+.btn{border-radius:14px;background:linear-gradient(135deg,#08784b,#0b9660);box-shadow:0 5px 12px rgba(8,120,75,.16);font-weight:800;letter-spacing:.05px}
+.btn.light,.light{background:#eaf6ef;color:#08784b;box-shadow:none;border:1px solid #dcebe1}
+.btn.red,.red{background:#fff1f0;color:#b94a45;box-shadow:none}
+.item{padding:13px 14px;background:#fff}
+.tabs{background:rgba(255,255,255,.96);backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);border-top:1px solid #e4ece7;box-shadow:0 -8px 28px rgba(20,55,36,.09);padding:9px 3px calc(9px + env(safe-area-inset-bottom));}
+.tabs button{border-radius:14px;margin:0 3px;padding:5px 1px;color:#7b8981;font-size:12px;font-weight:750;transition:background .15s ease,color .15s ease}
+.tabs button b{font-size:22px;margin-bottom:3px}
+.tabs button.active{background:#eaf6ef;color:#08784b}
+.sheet{border-radius:26px 26px 0 0;box-shadow:0 -12px 38px rgba(10,40,25,.18);border:1px solid #e5eee8}
+.sheethead{padding:7px 0 14px}
+.sheethead:before{content:"";position:absolute;top:-8px;left:calc(50% - 20px);width:40px;height:4px;border-radius:9px;background:#d8e3dc}
+.pill{font-weight:750;padding:5px 10px}
+.history-summary,.staff-ledger-summary>div{border-radius:16px}
+@media(max-width:390px){header{padding:20px 17px 21px}header .brand{font-size:23px}main{padding-left:12px;padding-right:12px}#dashboard .section-total>strong{font-size:32px}#dashboard .split-box{padding:11px 10px}#dashboard .split-box b{font-size:21px}}
+
 </style>
 <script>
 // Branded opening screen; data initialization continues below as before.
 window.addEventListener('DOMContentLoaded',()=>{const splash=document.getElementById('brandSplash');if(splash)setTimeout(()=>splash.classList.add('hide'),1500);});
 </script>
+
+<style>
+/* Final ledger refinements */
+.staff-month-block{margin:18px 0 22px;padding:14px;background:#fff;border:1px solid #e4ece7;border-radius:18px;box-shadow:0 6px 18px rgba(24,66,43,.045)}
+.staff-month-title{font-weight:850;font-size:16px;color:#173c2b;margin:2px 0 10px}
+.staff-day-title{font-size:12px;font-weight:800;color:#75837b;margin:14px 0 6px}
+.staff-txn-line{display:flex;align-items:center;gap:8px;padding:10px 0;border-bottom:1px solid #edf1ee}
+.staff-txn-line:last-child{border-bottom:0}
+.staff-txn-line .txn-info{min-width:0;flex:1}
+.staff-txn-line small{display:block;color:#78857d;font-size:11px;margin-top:3px}
+.staff-month-close{margin:14px -2px -2px;padding:13px;border-radius:15px;background:linear-gradient(135deg,#edf7f0,#f8f6ef);border:1px solid #e0e9df}
+.staff-month-close b{font-size:17px;color:#087443}
+.staff-month-close .close-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin-top:9px}
+.staff-month-close small{display:block;color:#718078;font-size:11px}
+.staff-month-close strong{display:block;font-size:15px;margin-top:4px;overflow-wrap:anywhere}
+.staff-month-list{max-height:65vh;overflow-y:auto;padding-right:2px}
+.payment-photo-thumb{width:48px;height:48px;object-fit:cover;border-radius:10px;border:1px solid #e4ece7}
+@media(max-width:390px){.staff-month-close .close-grid{gap:5px}.staff-month-close strong{font-size:13px}}
+</style>
+<script>
+/* Keep the existing database key and all existing ledger data. */
+function ensureStaffTxnIds(){
+  let changed=false;
+  (db.staff||[]).forEach(st=>{
+    ['advances','deposits'].forEach(k=>{
+      st[k]=Array.isArray(st[k])?st[k]:[];
+      st[k].forEach((x,i)=>{if(x.id===undefined||x.id===null||x.id===''){x.id='legacy-'+k+'-'+String(st.id)+'-'+i+'-'+String(x.date||'');changed=true;}});
+    });
+  });
+  if(changed)localStorage.setItem(K,JSON.stringify(db));
+}
+ensureStaffTxnIds();
+
+function staffAct(id,action){
+  const st=db.staff.find(x=>String(x.id)===String(id));if(!st)return;
+  st.advances=Array.isArray(st.advances)?st.advances:[];
+  st.deposits=Array.isArray(st.deposits)?st.deposits:[];
+  if(action==='present'){
+    attendanceSelectedDate=today();
+    if($('attendanceDate'))$('attendanceDate').value=today();
+    if($('attendanceStaff'))$('attendanceStaff').value=String(st.id);
+    markAttendance('Present');return;
+  }
+  if(action==='advance'||action==='deposit'){openStaffTxnForm(st.id,action);return;}
+  if(action==='history'){renderStaffLedger(st.id);}
+}
+function openStaffTxnForm(staffId,kind,txnId=null){
+  const st=db.staff.find(x=>String(x.id)===String(staffId));if(!st)return;
+  const arr=kind==='advance'?st.advances:st.deposits;
+  const old=txnId===null?null:arr.find(x=>String(x.id)===String(txnId));
+  if(txnId!==null&&!old)return alert('यह रिकॉर्ड नहीं मिला।');
+  const label=kind==='advance'?'एडवांस':'जमा';
+  modal((old?'एंट्री बदलें: ':'नई एंट्री: ')+label,
+  `<div class="staff-txn-form">
+    <p class="staff-txn-form-note">${esc(st.name)} · ${label}</p>
+    <div class="field"><label>रकम (₹)</label><input id="staffTxnAmount" type="number" min="1" step="1" inputmode="numeric" value="${old?Number(old.amount):''}" placeholder="रकम लिखें"></div>
+    <div class="field"><label>तारीख</label><input id="staffTxnDate" type="date" value="${old?esc(old.date):today()}" max="${today()}"></div>
+    <div class="field"><label>नोट (वैकल्पिक)</label><input id="staffTxnNote" type="text" value="${old?esc(old.note||''):''}" placeholder="कोई जानकारी"></div>
+    <button class="btn" style="width:100%" onclick="saveStaffTxn(${JSON.stringify(String(st.id))},'${kind}',${txnId===null?'null':JSON.stringify(String(txnId))})">${old?'बदलाव सेव करें':'एंट्री सेव करें'}</button>
+  </div>`);
+}
+function saveStaffTxn(staffId,kind,txnId){
+  const st=db.staff.find(x=>String(x.id)===String(staffId));if(!st)return;
+  const amount=Number($('staffTxnAmount')?.value),date=$('staffTxnDate')?.value,note=$('staffTxnNote')?.value?.trim()||'';
+  if(!Number.isFinite(amount)||amount<=0)return alert('सही रकम भरें।');
+  if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date))return alert('सही तारीख चुनें।');
+  st[kind]=Array.isArray(st[kind])?st[kind]:[];
+  if(txnId===null)st[kind].push({id:'txn-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),date,amount,note});
+  else{
+    const x=st[kind].find(v=>String(v.id)===String(txnId));
+    if(!x)return alert('यह रिकॉर्ड नहीं मिला।');
+    x.date=date;x.amount=amount;x.note=note;
+  }
+  persist();renderStaffLedger(staffId);
+}
+function editStaffTxn(staffId,kind,txnId){openStaffTxnForm(staffId,kind,txnId);}
+function deleteStaffTxn(staffId,kind,txnId){
+  const st=db.staff.find(x=>String(x.id)===String(staffId));if(!st||!confirm('यह रिकॉर्ड हटाएँ?'))return;
+  st[kind]=(st[kind]||[]).filter(x=>String(x.id)!==String(txnId));
+  persist();renderStaffLedger(staffId);
+}
+function renderStaffLedger(staffId){
+  const st=db.staff.find(x=>String(x.id)===String(staffId));if(!st)return;
+  st.advances=Array.isArray(st.advances)?st.advances:[];
+  st.deposits=Array.isArray(st.deposits)?st.deposits:[];
+  const txns=[
+    ...st.advances.map(x=>({...x,kind:'advance',label:'एडवांस'})),
+    ...st.deposits.map(x=>({...x,kind:'deposit',label:'जमा'}))
+  ].filter(x=>x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number(x.amount)>0)
+   .sort((a,b)=>a.date.localeCompare(b.date));
+  const totalA=txns.filter(x=>x.kind==='advance').reduce((a,x)=>a+(+x.amount||0),0);
+  const totalD=txns.filter(x=>x.kind==='deposit').reduce((a,x)=>a+(+x.amount||0),0);
+  const outstanding=totalA-totalD;
+  const months=[...new Set(txns.map(x=>x.date.slice(0,7)))].sort();
+  let running=0;
+  let monthHtml='';
+  months.forEach(month=>{
+    const group=txns.filter(x=>x.date.startsWith(month));
+    const monthA=group.filter(x=>x.kind==='advance').reduce((a,x)=>a+(+x.amount||0),0);
+    const monthD=group.filter(x=>x.kind==='deposit').reduce((a,x)=>a+(+x.amount||0),0);
+    running+=monthA-monthD;
+    const monthName=new Date(month+'-01T00:00:00').toLocaleDateString('hi-IN',{month:'long',year:'numeric'});
+    const days=[...new Set(group.map(x=>x.date))].sort();
+    let dayHtml='';
+    days.forEach(day=>{
+      const dayRows=group.filter(x=>x.date===day).map(x=>
+        `<div class="staff-txn-line">
+          <div class="txn-info"><b>${x.label}</b><small>${esc(x.note||'')}</small></div>
+          <b>${money(x.amount)}</b>
+          <div class="staff-txn-actions">
+            <button class="btn light" onclick="editStaffTxn(${JSON.stringify(String(st.id))},'${x.kind==='advance'?'advances':'deposits'}',${JSON.stringify(String(x.id))})">Edit</button>
+            <button class="btn red" onclick="deleteStaffTxn(${JSON.stringify(String(st.id))},'${x.kind==='advance'?'advances':'deposits'}',${JSON.stringify(String(x.id))})">×</button>
+          </div>
+        </div>`).join('');
+      dayHtml+=`<div class="staff-day-title">${dateLabel(day)}</div>${dayRows}`;
+    });
+    monthHtml+=`<section class="staff-month-block">
+      <div class="staff-month-title">${monthName}</div>
+      ${dayHtml}
+      <div class="staff-month-close">
+        <b>महीने का हिसाब</b>
+        <div class="close-grid">
+          <div><small>कुल जमा</small><strong>${money(monthD)}</strong></div>
+          <div><small>कुल एडवांस</small><strong>${money(monthA)}</strong></div>
+          <div><small>महीने के अंत का बकाया</small><strong>${money(running)}</strong></div>
+        </div>
+      </div>
+    </section>`;
+  });
+  const balanceColor=outstanding<0?'#b45309':'#087443';
+  const body=`<div class="staff-ledger-summary staff-ledger-top">
+    <div><small>कुल एडवांस</small><b>${money(totalA)}</b></div>
+    <div><small>कुल जमा</small><b>${money(totalD)}</b></div>
+    <div><small>कुल बकाया</small><b style="color:${balanceColor}">${money(outstanding)}</b></div>
+  </div>
+  <div class="row" style="margin:10px 0 14px">
+    <button class="btn light" onclick="openStaffTxnForm(${JSON.stringify(String(st.id))},'deposits')">+ जमा जोड़ें</button>
+    <button class="btn" onclick="openStaffTxnForm(${JSON.stringify(String(st.id))},'advances')">+ एडवांस जोड़ें</button>
+  </div>
+  <div class="staff-month-list">${monthHtml||'<div class="history-empty">अभी कोई जमा या एडवांस रिकॉर्ड नहीं है</div>'}</div>`;
+  modal(st.name+' — कर्मचारी हिस्ट्री',body);
+}
+
+/* Fix transaction kind aliases used by the monthly history buttons. */
+const _openStaffTxnFormFinal=openStaffTxnForm;
+openStaffTxnForm=function(staffId,kind,txnId=null){
+  const normalized=kind==='advances'?'advance':kind==='deposits'?'deposit':kind;
+  return _openStaffTxnFormFinal(staffId,normalized,txnId);
+};
+const _saveStaffTxnFinal=saveStaffTxn;
+saveStaffTxn=function(staffId,kind,txnId){
+  return _saveStaffTxnFinal(staffId,kind==='advances'?'advances':kind==='deposits'?'deposits':kind,txnId);
+};
+
+/* Payment receipt photos are compressed and stored with the payment record.
+   JSON backup/restore already serializes db, so the photo travels with it. */
+let pendingPaymentPhoto='';
+function compressPaymentPhoto(file){
+  return new Promise((resolve,reject)=>{
+    const reader=new FileReader();reader.onerror=reject;
+    reader.onload=()=>{
+      const img=new Image();img.onerror=reject;
+      img.onload=()=>{
+        const scale=Math.min(1,1000/Math.max(img.width,img.height));
+        const canvas=document.createElement('canvas');
+        canvas.width=Math.max(1,Math.round(img.width*scale));
+        canvas.height=Math.max(1,Math.round(img.height*scale));
+        const ctx=canvas.getContext('2d');ctx.drawImage(img,0,0,canvas.width,canvas.height);
+        resolve(canvas.toDataURL('image/jpeg',0.62));
+      };
+      img.src=reader.result;
+    };
+    reader.readAsDataURL(file);
+  });
+}
+const payPhotoInput=$('payPhotoFile');
+if(payPhotoInput)payPhotoInput.addEventListener('change',async e=>{
+  const f=e.target.files&&e.target.files[0];if(!f)return;
+  if(!f.type.startsWith('image/'))return alert('कृपया फोटो फाइल चुनें।');
+  try{pendingPaymentPhoto=await compressPaymentPhoto(f);$('payPhotoStatus').textContent='फोटो तैयार है। भुगतान सेव करते समय जुड़ जाएगी।';}
+  catch(err){pendingPaymentPhoto='';alert('फोटो पढ़ी नहीं जा सकी। दूसरी फोटो चुनें।');}
+});
+function savePayment(){
+  const supplier=$('paySupplier').value,date=$('payDate').value,amount=+$('payAmount').value||0;
+  if(!supplier||!date||amount<=0)return alert('दुकानदार, तारीख और राशि भरें');
+  db.payments.unshift({id:Date.now(),supplier,date,amount,method:$('payMethod').value,note:$('payNote').value,photo:pendingPaymentPhoto||''});
+  pendingPaymentPhoto='';if($('payPhotoFile'))$('payPhotoFile').value='';
+  if($('payPhotoStatus'))$('payPhotoStatus').textContent='फोटो चुनें; सेव करने से पहले छोटी की जाएगी।';
+  $('payAmount').value='';$('payNote').value='';persist();alert('भुगतान सेव हुआ');
+}
+function viewPaymentPhoto(id){
+  const p=db.payments.find(x=>String(x.id)===String(id));
+  if(!p||!p.photo)return alert('इस भुगतान के साथ फोटो नहीं है।');
+  modal('भुगतान की बिल / रसीद',`<img src="${p.photo}" alt="भुगतान रसीद" style="display:block;width:100%;height:auto;max-height:70vh;object-fit:contain;border-radius:14px">`);
+}
+const _openHistoryFinal=openHistory;
+openHistory=function(type){
+  if(!type||!type.startsWith('payments'))return _openHistoryFinal(type);
+  const m=$('dashMonth').value||mn();
+  const items=db.payments.filter(x=>String(x.date||'').startsWith(m))
+    .filter(x=>type==='payments'?true:type==='payments-cash'?x.method==='नकद':x.method==='UPI');
+  const body=items.map(x=>`<div class="history-row">
+    <div style="min-width:0;flex:1"><b>${esc(x.supplier||'')}</b>
+      <small>${dateLabel(x.date)} · ${esc(x.method||'')} ${esc(x.note||'')}</small>
+    </div><b>${money(x.amount)}</b>
+    <span class="actions">${x.photo?`<button class="btn light" onclick="viewPaymentPhoto(${JSON.stringify(String(x.id))})">फोटो</button>`:''}
+    <button class="btn light" onclick="editPay(${Number(x.id)})">Edit</button>
+    <button class="btn red" onclick="delPay(${Number(x.id)})">×</button></span>
+  </div>`).join('')||'<div class="history-empty">इस महीने कोई भुगतान नहीं है</div>';
+  modal((type==='payments-cash'?'नकद भुगतान':type==='payments-upi'?'UPI भुगतान':'भुगतान')+' · '+m,body);
+};
+const _renderFinal=render;
+render=function(){
+  _renderFinal();
+  const list=$('payList');
+  if(list){
+    const m=$('dashMonth').value||mn();
+    const arr=db.payments.filter(x=>String(x.date||'').startsWith(m));
+    list.innerHTML=arr.map(x=>`<div class="item">
+      <span><b>${esc(x.supplier||'')}</b><small>${dateLabel(x.date)} · ${esc(x.method||'')} · ${esc(x.note||'')}</small></span>
+      <span style="display:flex;align-items:center;gap:6px"><b>${money(x.amount)}</b>
+      ${x.photo?`<button class="btn light" onclick="viewPaymentPhoto(${JSON.stringify(String(x.id))})">📷</button>`:''}
+      <button class="btn light" onclick="editPay(${Number(x.id)})">Edit</button></span>
+    </div>`).join('')||'<div class="history-empty">इस महीने कोई भुगतान नहीं है</div>';
+  }
+};
+
+/* Weekly chart is tied to the selected month: show its final seven calendar days.
+   Monthly mode continues to show every day, with a proportional shared scale. */
+const _chartFinal=chart;
+chart=function(month){
+  const mode=$('chartMode').value,year=Number(month.slice(0,4)),mon=Number(month.slice(5,7))-1;
+  const lastDay=new Date(year,mon+1,0).getDate();
+  const startDay=mode==='week'?Math.max(1,lastDay-6):1;
+  const days=mode==='week'?7:lastDay,arr=[];
+  for(let i=0;i<days;i++){
+    const d=new Date(year,mon,startDay+i);
+    const key=d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0');
+    const sale=db.sales.find(x=>x.date===key);
+    arr.push({key,label:d.getDate(),value:sale?calc(sale).total:null});
+  }
+  const max=Math.max(1,...arr.map(x=>x.value||0));
+  $('chart').innerHTML=arr.map(x=>`<div class="barcol" role="button" tabindex="0" onclick="openChartDay('${x.key}')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();openChartDay('${x.key}')}" title="${x.key}: ${x.value===null?'कोई एंट्री नहीं':money(x.value)}"><small>${x.value===null?'':Math.round(x.value/1000)+'k'}</small><div class="bar" style="height:${!x.value?0:(x.value/max*120)}px"></div><small>${x.label}</small></div>`).join('');
+};
+</script>
+
+
+<style>
+/* Compact chronological sales ledger */
+.sales-ledger-wrap{margin-top:12px}
+.sales-month-card{background:#fff;border:1px solid #e4ece7;border-radius:16px;padding:12px 12px;margin:10px 0;box-shadow:0 5px 16px rgba(25,70,46,.045)}
+.sales-month-head{display:flex;align-items:center;justify-content:space-between;gap:8px;margin-bottom:9px}
+.sales-month-name{font-weight:850;font-size:17px;color:#173c2b}
+.sales-month-state{font-size:11px;padding:5px 10px;border-radius:30px;background:#eaf7ef;color:#087443;font-weight:800}
+.sales-table-head,.sales-day-row{display:grid;grid-template-columns:1.15fr 1fr 1fr 16px;align-items:center;gap:6px}
+.sales-table-head{padding:8px 7px;background:#edf7f1;border-radius:10px;color:#61746a;font-size:11px;font-weight:800}
+.sales-day-row{padding:10px 7px;border-bottom:1px solid #edf1ee;min-height:48px;cursor:pointer}
+.sales-day-row:last-child{border-bottom:0}
+.sales-day-date{display:flex;align-items:center;gap:7px;font-weight:750;font-size:13px;min-width:0}
+.sales-calendar-icon{width:25px;height:27px;flex:none;border:1px solid #a9d9bd;border-radius:6px;text-align:center;line-height:25px;color:#087443;font-size:12px;font-weight:900}
+.sales-amount{font-size:13px;font-weight:800;white-space:nowrap}
+.sales-amount.remaining{color:#087443}
+.sales-month-total{margin-top:9px;padding:9px;background:#f0f8f3;border-radius:11px;display:grid;grid-template-columns:1.1fr 1fr 1fr;gap:6px;align-items:center}
+.sales-month-total small{display:block;color:#6c7c73;font-size:10px}
+.sales-month-total b{display:block;font-size:13px;margin-top:3px;white-space:nowrap}
+.sales-month-total .remaining{color:#087443}
+.sales-closed-card{display:flex;align-items:center;gap:9px;padding:11px 7px;cursor:pointer}
+.sales-closed-card .month-info{flex:1;min-width:0}
+.sales-closed-card .month-title{font-weight:850;font-size:16px}
+.sales-closed-card .month-summary{font-size:12px;color:#66776e;margin-top:5px;white-space:normal}
+.sales-closed-card .month-summary b{color:#087443}
+.sales-closed-card .calendar-large{font-size:22px;color:#087443}
+.sales-ledger-modal{max-height:65vh;overflow:auto}
+.sales-ledger-modal .sales-day-row{cursor:default}
+@media(max-width:370px){.sales-table-head,.sales-day-row{grid-template-columns:1fr .9fr .9fr 12px;gap:3px}.sales-day-date{font-size:12px}.sales-amount{font-size:12px}.sales-month-total b{font-size:11px}}
+</style>
+<script>
+/* Latest requested sales layout: compact daily rows for the open month;
+   one tappable summary per closed month. Existing sale records are untouched. */
+function salesMonthKey(date){return String(date||'').slice(0,7);}
+function salesMonthLabel(key){return new Date(key+'-01T12:00:00').toLocaleDateString('hi-IN',{month:'long',year:'numeric'});}
+function salesDayRows(list,interactive=true){
+  return list.slice().sort((a,b)=>String(b.date).localeCompare(String(a.date))).map(x=>{
+    const c=calc(x),date=new Date(x.date+'T12:00:00');
+    const day=String(date.getDate()).padStart(2,'0');
+    return `<div class="sales-day-row" ${interactive?`onclick="openSaleDay('${x.date}')"`:''}>
+      <div class="sales-day-date"><span class="sales-calendar-icon">${day}</span><span>${date.getDate()} ${date.toLocaleDateString('hi-IN',{month:'short'})}</span></div>
+      <div class="sales-amount">${money(c.total)}</div>
+      <div class="sales-amount remaining">${money(c.remain)}</div>
+      <icon class="sales-chevron">›</icon>
+    </div>`;
+  }).join('');
+}
+function openSaleDay(date){
+  const x=db.sales.find(v=>v.date===date);if(!x)return;
+  const c=calc(x);
+  const body=`<div class="sales-ledger-modal">
+    <div class="sales-month-total">
+      <div><small>कुल बिक्री</small><b>${money(c.total)}</b></div>
+      <div><small>बची बिक्री</small><b class="remaining">${money(c.remain)}</b></div>
+      <div><small>नकद बिक्री</small><b>${money(c.cash)}</b></div>
+    </div>
+    <div class="item"><span>UPI बिक्री</span><b>${money(c.upi)}</b></div>
+    <div class="item"><span>दैनिक खर्च</span><b>${money(c.expenses||0)}</b></div>
+    <div class="item"><span>वर्कर खर्च</span><b>${money(x.worker||0)}</b></div>
+    <div class="row" style="margin-top:12px">
+      <button class="btn light" onclick="closeModal();editSale('${date}')">Edit</button>
+      <button class="btn red" onclick="delSale('${date}')">हटाएँ</button>
+    </div>
+  </div>`;
+  modal(dateLabel(date)+' — बिक्री हिसाब',body);
+}
+function openClosedSalesMonth(month){
+  const list=db.sales.filter(x=>salesMonthKey(x.date)===month).sort((a,b)=>String(b.date).localeCompare(String(a.date)));
+  const total=list.reduce((s,x)=>s+(+calc(x).total||0),0);
+  const remain=list.reduce((s,x)=>s+(+calc(x).remain||0),0);
+  const cash=list.reduce((s,x)=>s+(+calc(x).cash||0),0);
+  const upi=list.reduce((s,x)=>s+(+calc(x).upi||0),0);
+  const rows=salesDayRows(list,false);
+  modal(salesMonthLabel(month)+ ' — तारीखवार बिक्री',
+    `<div class="sales-ledger-modal">
+      <div class="sales-month-total">
+        <div><small>कुल बिक्री</small><b>${money(total)}</b></div>
+        <div><small>बची बिक्री</small><b class="remaining">${money(remain)}</b></div>
+        <div><small>नकद + UPI</small><b>${money(cash+upi)}</b></div>
+      </div>
+      <div class="sales-table-head"><span>तारीख</span><span>कुल बिक्री</span><span>बची बिक्री</span><span></span></div>
+      ${rows||'<div class="history-empty">कोई बिक्री रिकॉर्ड नहीं</div>'}
+    </div>`);
+}
+function renderSalesLedger(){
+  const host=$('saleList');if(!host)return;
+  const current=mn();
+  const months=[...new Set(db.sales.map(x=>salesMonthKey(x.date)).filter(Boolean))].sort().reverse();
+  host.className='sales-ledger-wrap';
+  host.innerHTML=months.map(month=>{
+    const list=db.sales.filter(x=>salesMonthKey(x.date)===month);
+    const total=list.reduce((s,x)=>s+(+calc(x).total||0),0);
+    const remain=list.reduce((s,x)=>s+(+calc(x).remain||0),0);
+    const cash=list.reduce((s,x)=>s+(+calc(x).cash||0),0);
+    const upi=list.reduce((s,x)=>s+(+calc(x).upi||0),0);
+    if(month===current){
+      return `<section class="sales-month-card">
+        <div class="sales-month-head"><div class="sales-month-name">▦ ${salesMonthLabel(month)}</div><span class="sales-month-state">चालू महीना</span></div>
+        <div class="sales-table-head"><span>तारीख</span><span>कुल बिक्री</span><span>बची बिक्री</span><span></span></div>
+        ${salesDayRows(list,true)}
+        <div class="sales-month-total">
+          <div><small>अब तक कुल</small><b>${money(total)}</b></div>
+          <div><small>कुल बिक्री</small><b>${money(cash+upi)}</b></div>
+          <div><small>बची बिक्री</small><b class="remaining">${money(remain)}</b></div>
+        </div>
+      </section>`;
+    }
+    return `<section class="sales-month-card sales-closed-card" onclick="openClosedSalesMonth('${month}')">
+      <div class="calendar-large">▦</div>
+      <div class="month-info">
+        <div class="month-title">${salesMonthLabel(month)} <span class="sales-month-state">महीना बंद</span></div>
+        <div class="month-summary">कुल बिक्री: <b>${money(cash+upi)}</b> &nbsp; | &nbsp; बची बिक्री: <b>${money(remain)}</b></div>
+      </div>
+      <div style="font-size:22px;color:#61746a">⌄</div>
+    </section>`;
+  }).join('')||'<div class="history-empty">अभी कोई बिक्री नहीं</div>';
+}
+/* Replace the previous daily-list rendering after the original render completes. */
+const _renderSalesLayoutBase=render;
+render=function(){_renderSalesLayoutBase();renderSalesLedger();};
+
+/* Employee history in newest-first order, with month-end cumulative balance. */
+function renderStaffLedger(staffId){
+  const st=db.staff.find(x=>String(x.id)===String(staffId));if(!st)return;
+  st.advances=Array.isArray(st.advances)?st.advances:[];
+  st.deposits=Array.isArray(st.deposits)?st.deposits:[];
+  const txns=[
+    ...st.advances.map(x=>({...x,kind:'advance',label:'एडवांस'})),
+    ...st.deposits.map(x=>({...x,kind:'deposit',label:'जमा'}))
+  ].filter(x=>x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number(x.amount)>0);
+  const monthKeys=[...new Set(txns.map(x=>x.date.slice(0,7)))].sort();
+  let balance=0;const closing={};
+  monthKeys.forEach(m=>{
+    const monthRows=txns.filter(x=>x.date.startsWith(m));
+    balance+=monthRows.filter(x=>x.kind==='advance').reduce((a,x)=>a+(+x.amount||0),0);
+    balance-=monthRows.filter(x=>x.kind==='deposit').reduce((a,x)=>a+(+x.amount||0),0);
+    closing[m]=balance;
+  });
+  const totalA=txns.filter(x=>x.kind==='advance').reduce((a,x)=>a+(+x.amount||0),0);
+  const totalD=txns.filter(x=>x.kind==='deposit').reduce((a,x)=>a+(+x.amount||0),0);
+  let monthHtml='';
+  monthKeys.slice().reverse().forEach(month=>{
+    const group=txns.filter(x=>x.date.startsWith(month)).sort((a,b)=>b.date.localeCompare(a.date));
+    let dayHtml='';
+    [...new Set(group.map(x=>x.date))].sort().reverse().forEach(day=>{
+      const dayRows=group.filter(x=>x.date===day).map(x=>`
+        <div class="staff-txn-line">
+          <div class="txn-info"><b>${x.label}</b><small>${esc(x.note||'')}</small></div>
+          <b>${money(x.amount)}</b>
+          <div class="staff-txn-actions">
+            <button class="btn light" onclick="editStaffTxn(${JSON.stringify(String(st.id))},'${x.kind==='advance'?'advances':'deposits'}',${JSON.stringify(String(x.id))})">Edit</button>
+            <button class="btn red" onclick="deleteStaffTxn(${JSON.stringify(String(st.id))},'${x.kind==='advance'?'advances':'deposits'}',${JSON.stringify(String(x.id))})">×</button>
+          </div>
+        </div>`).join('');
+      dayHtml+=`<div class="staff-day-title">${dateLabel(day)}</div>${dayRows}`;
+    });
+    const monthA=group.filter(x=>x.kind==='advance').reduce((a,x)=>a+(+x.amount||0),0);
+    const monthD=group.filter(x=>x.kind==='deposit').reduce((a,x)=>a+(+x.amount||0),0);
+    monthHtml+=`<section class="staff-month-block">
+      <div class="staff-month-title">${new Date(month+'-01T12:00:00').toLocaleDateString('hi-IN',{month:'long',year:'numeric'})}</div>
+      ${dayHtml}
+      <div class="staff-month-close"><b>महीने का हिसाब</b>
+        <div class="close-grid">
+          <div><small>कुल जमा</small><strong>${money(monthD)}</strong></div>
+          <div><small>कुल एडवांस</small><strong>${money(monthA)}</strong></div>
+          <div><small>महीने के अंत का बकाया</small><strong>${money(closing[month])}</strong></div>
+        </div>
+      </div>
+    </section>`;
+  });
+  const body=`<div class="staff-ledger-summary staff-ledger-top">
+    <div><small>कुल एडवांस</small><b>${money(totalA)}</b></div>
+    <div><small>कुल जमा</small><b>${money(totalD)}</b></div>
+    <div><small>कुल बकाया</small><b>${money(totalA-totalD)}</b></div>
+  </div>
+  <div class="row" style="margin:10px 0 14px">
+    <button class="btn light" onclick="openStaffTxnForm(${JSON.stringify(String(st.id))},'deposit')">+ जमा जोड़ें</button>
+    <button class="btn" onclick="openStaffTxnForm(${JSON.stringify(String(st.id))},'advance')">+ एडवांस जोड़ें</button>
+  </div>
+  <div class="staff-month-list">${monthHtml||'<div class="history-empty">अभी कोई जमा या एडवांस रिकॉर्ड नहीं है</div>'}</div>`;
+  modal(st.name+' — कर्मचारी हिस्ट्री',body);
+}
+</script>
+
 </body></html>
