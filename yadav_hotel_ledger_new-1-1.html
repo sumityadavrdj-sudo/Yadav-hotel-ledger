@@ -1040,4 +1040,54 @@ function renderStaffLedger(staffId){
 }
 </script>
 
+<script>
+/* Reliable staff transaction controls: use delegated click handling, not inline save handlers. */
+(function(){
+  const modalBody=document.getElementById('modalBody');
+  if(!modalBody) return;
+  window.openStaffTxnForm=function(staffId,kind,txnId=null){
+    const st=db.staff.find(x=>String(x.id)===String(staffId)); if(!st) return;
+    const key=(kind==='advance'||kind==='advances')?'advances':'deposits';
+    st.advances=Array.isArray(st.advances)?st.advances:[];
+    st.deposits=Array.isArray(st.deposits)?st.deposits:[];
+    const old=txnId===null?null:st[key].find(x=>String(x.id)===String(txnId));
+    if(txnId!==null&&!old){alert('यह रिकॉर्ड नहीं मिला।');return;}
+    const label=key==='advances'?'एडवांस':'जमा';
+    modal((old?'एंट्री बदलें: ':'नई एंट्री: ')+label,
+      `<div class="staff-txn-form">
+        <p class="staff-txn-form-note">${esc(st.name)} · ${label}</p>
+        <div class="field"><label>रकम (₹)</label><input id="staffTxnAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="रकम लिखें" value="${old?Number(old.amount):''}"></div>
+        <div class="field"><label>तारीख</label><input id="staffTxnDate" type="date" value="${old?esc(old.date):today()}" max="${today()}"></div>
+        <div class="field"><label>नोट (वैकल्पिक)</label><input id="staffTxnNote" type="text" value="${old?esc(old.note||''):''}" placeholder="कोई जानकारी"></div>
+        <button type="button" class="btn" style="width:100%" data-staff-save="1" data-staff-id="${esc(String(st.id))}" data-staff-kind="${key}" data-staff-txn="${old?esc(String(old.id)):''}">${old?'बदलाव सेव करें':'एंट्री सेव करें'}</button>
+      </div>`);
+  };
+  modalBody.addEventListener('click',function(ev){
+    const btn=ev.target.closest('[data-staff-save="1"]');
+    if(!btn) return;
+    ev.preventDefault(); ev.stopPropagation();
+    const st=db.staff.find(x=>String(x.id)===btn.dataset.staffId); if(!st){alert('कर्मचारी नहीं मिला।');return;}
+    const kind=btn.dataset.staffKind;
+    if(kind!=='advances'&&kind!=='deposits'){alert('एंट्री का प्रकार सही नहीं है।');return;}
+    const amount=Number(document.getElementById('staffTxnAmount')?.value);
+    const date=document.getElementById('staffTxnDate')?.value;
+    const note=document.getElementById('staffTxnNote')?.value?.trim()||'';
+    if(!Number.isFinite(amount)||amount<=0){alert('सही रकम भरें।');return;}
+    if(!date||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)){alert('सही तारीख चुनें।');return;}
+    st[kind]=Array.isArray(st[kind])?st[kind]:[];
+    const txnId=btn.dataset.staffTxn;
+    if(txnId){
+      const old=st[kind].find(x=>String(x.id)===txnId);
+      if(!old){alert('यह रिकॉर्ड नहीं मिला।');return;}
+      old.amount=amount; old.date=date; old.note=note;
+    }else{
+      st[kind].push({id:'txn-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),date,amount,note});
+    }
+    localStorage.setItem(K,JSON.stringify(db));
+    render();
+    renderStaffLedger(st.id);
+  },true);
+})();
+</script>
+
 </body></html>
