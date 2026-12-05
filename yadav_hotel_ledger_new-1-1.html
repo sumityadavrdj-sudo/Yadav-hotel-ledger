@@ -1041,53 +1041,133 @@ function renderStaffLedger(staffId){
 </script>
 
 <script>
-/* Reliable staff transaction controls: use delegated click handling, not inline save handlers. */
-(function(){
-  const modalBody=document.getElementById('modalBody');
-  if(!modalBody) return;
-  window.openStaffTxnForm=function(staffId,kind,txnId=null){
-    const st=db.staff.find(x=>String(x.id)===String(staffId)); if(!st) return;
-    const key=(kind==='advance'||kind==='advances')?'advances':'deposits';
-    st.advances=Array.isArray(st.advances)?st.advances:[];
-    st.deposits=Array.isArray(st.deposits)?st.deposits:[];
-    const old=txnId===null?null:st[key].find(x=>String(x.id)===String(txnId));
-    if(txnId!==null&&!old){alert('यह रिकॉर्ड नहीं मिला।');return;}
-    const label=key==='advances'?'एडवांस':'जमा';
-    modal((old?'एंट्री बदलें: ':'नई एंट्री: ')+label,
-      `<div class="staff-txn-form">
-        <p class="staff-txn-form-note">${esc(st.name)} · ${label}</p>
-        <div class="field"><label>रकम (₹)</label><input id="staffTxnAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="रकम लिखें" value="${old?Number(old.amount):''}"></div>
-        <div class="field"><label>तारीख</label><input id="staffTxnDate" type="date" value="${old?esc(old.date):today()}" max="${today()}"></div>
-        <div class="field"><label>नोट (वैकल्पिक)</label><input id="staffTxnNote" type="text" value="${old?esc(old.note||''):''}" placeholder="कोई जानकारी"></div>
-        <button type="button" class="btn" style="width:100%" data-staff-save="1" data-staff-id="${esc(String(st.id))}" data-staff-kind="${key}" data-staff-txn="${old?esc(String(old.id)):''}">${old?'बदलाव सेव करें':'एंट्री सेव करें'}</button>
-      </div>`);
-  };
-  modalBody.addEventListener('click',function(ev){
-    const btn=ev.target.closest('[data-staff-save="1"]');
-    if(!btn) return;
-    ev.preventDefault(); ev.stopPropagation();
-    const st=db.staff.find(x=>String(x.id)===btn.dataset.staffId); if(!st){alert('कर्मचारी नहीं मिला।');return;}
-    const kind=btn.dataset.staffKind;
+/* Direct, explicit staff transaction actions. Uses the same inline-click pattern as other working Ledger controls. */
+window.openStaffTxnForm=function(staffId,kind,txnId=null){
+  const st=db.staff.find(x=>String(x.id)===String(staffId));
+  if(!st){alert('कर्मचारी नहीं मिला।');return;}
+  const key=(kind==='advance'||kind==='advances')?'advances':'deposits';
+  st.advances=Array.isArray(st.advances)?st.advances:[];
+  st.deposits=Array.isArray(st.deposits)?st.deposits:[];
+  const old=txnId===null?null:st[key].find(x=>String(x.id)===String(txnId));
+  if(txnId!==null&&!old){alert('यह रिकॉर्ड नहीं मिला।');return;}
+  const label=key==='advances'?'एडवांस':'जमा';
+  const safeId=JSON.stringify(String(st.id));
+  const safeTxn=old?JSON.stringify(String(old.id)):"''";
+  modal((old?'एंट्री बदलें: ':'नई एंट्री: ')+label,
+    `<div class="staff-txn-form">
+      <p class="staff-txn-form-note">${esc(st.name)} · ${label}</p>
+      <div class="field"><label>रकम (₹)</label><input id="staffTxnAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="रकम लिखें" value="${old?Number(old.amount):''}"></div>
+      <div class="field"><label>तारीख</label><input id="staffTxnDate" type="date" value="${old?esc(old.date):today()}" max="${today()}"></div>
+      <div class="field"><label>नोट (वैकल्पिक)</label><input id="staffTxnNote" type="text" value="${old?esc(old.note||''):''}" placeholder="कोई जानकारी"></div>
+      <button type="button" class="btn" style="width:100%" onclick="saveStaffTxnDirect(${safeId},'${key}',${safeTxn})">${old?'बदलाव सेव करें':'एंट्री सेव करें'}</button>
+    </div>`);
+};
+window.saveStaffTxnDirect=function(staffId,kind,txnId=''){
+  try{
+    const st=db.staff.find(x=>String(x.id)===String(staffId));
+    if(!st){alert('कर्मचारी नहीं मिला।');return;}
     if(kind!=='advances'&&kind!=='deposits'){alert('एंट्री का प्रकार सही नहीं है।');return;}
     const amount=Number(document.getElementById('staffTxnAmount')?.value);
     const date=document.getElementById('staffTxnDate')?.value;
     const note=document.getElementById('staffTxnNote')?.value?.trim()||'';
-    if(!Number.isFinite(amount)||amount<=0){alert('सही रकम भरें।');return;}
-    if(!date||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)){alert('सही तारीख चुनें।');return;}
+    if(!Number.isFinite(amount)||amount<=0){alert('कृपया सही रकम भरें।');return;}
+    if(!date||!/^[0-9]{4}-[0-9]{2}-[0-9]{2}$/.test(date)){alert('कृपया सही तारीख चुनें।');return;}
     st[kind]=Array.isArray(st[kind])?st[kind]:[];
-    const txnId=btn.dataset.staffTxn;
     if(txnId){
-      const old=st[kind].find(x=>String(x.id)===txnId);
+      const old=st[kind].find(x=>String(x.id)===String(txnId));
       if(!old){alert('यह रिकॉर्ड नहीं मिला।');return;}
-      old.amount=amount; old.date=date; old.note=note;
+      old.amount=amount;old.date=date;old.note=note;
     }else{
       st[kind].push({id:'txn-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),date,amount,note});
     }
     localStorage.setItem(K,JSON.stringify(db));
     render();
     renderStaffLedger(st.id);
-  },true);
-})();
+  }catch(err){
+    console.error('Staff transaction save failed:',err);
+    alert('एंट्री सेव नहीं हुई। कृपया दोबारा कोशिश करें।');
+  }
+};
 </script>
 
+<style>
+.staff-simple-form{display:grid;gap:10px;padding:4px 0 12px}.staff-simple-form label{font-weight:750;color:#52645a;margin-top:5px}.staff-simple-form input{min-height:52px;font-size:18px;border:1px solid #dce8e0;border-radius:14px;padding:12px}.staff-simple-person{font-size:14px;color:#718078;margin-bottom:4px}.staff-save-btn{min-height:54px;font-size:18px;margin-top:12px}.staff-simple-summary{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:7px;margin:8px 0 12px}.staff-simple-summary>div{background:#f0f7f2;border:1px solid #dfebe3;border-radius:14px;padding:11px 8px;min-width:0}.staff-simple-summary small{display:block;color:#718078;font-size:11px}.staff-simple-summary b{display:block;font-size:16px;color:#087443;margin-top:5px;overflow-wrap:anywhere}.staff-simple-actions{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:10px 0 16px}.staff-simple-actions button{min-height:52px;font-size:16px}.staff-simple-month{border:1px solid #e4ece6;border-radius:16px;padding:12px;margin:10px 0;background:#fff}.staff-simple-month h3{margin:0 0 10px;color:#087443}.staff-simple-date{font-size:13px;font-weight:800;color:#718078;margin:12px 0 5px}.staff-simple-row{display:grid;grid-template-columns:minmax(0,1fr) auto auto auto;align-items:center;gap:6px;padding:9px 0;border-bottom:1px solid #edf1ee}.staff-simple-row small{display:block;color:#718078;font-size:11px}.staff-simple-row strong{white-space:nowrap}.staff-simple-row button{padding:7px 8px;min-height:34px}.staff-simple-close{display:grid;gap:5px;background:#f0f7f2;border-radius:12px;padding:10px;margin-top:12px;font-size:12px}.staff-simple-close span{display:flex;justify-content:space-between;gap:8px}.staff-simple-history{max-height:48vh;overflow:auto}@media(max-width:380px){.staff-simple-row{grid-template-columns:minmax(0,1fr) auto auto auto;gap:4px}.staff-simple-row button{font-size:11px;padding:6px}}</style>
+<script>
+
+/* Simplified, delegated-click staff ledger UI. This deliberately avoids inline onclick handlers. */
+(function(){
+  const byId=(id)=>document.getElementById(id);
+  function staffById(id){return (db.staff||[]).find(s=>String(s.id)===String(id));}
+  function normalizeKind(k){return (k==='advance'||k==='advances')?'advances':'deposits';}
+  function showStaffForm(staffId,kind,txnId){
+    const st=staffById(staffId); if(!st){alert('कर्मचारी नहीं मिला।');return;}
+    const key=normalizeKind(kind); st[key]=Array.isArray(st[key])?st[key]:[];
+    const old=txnId?st[key].find(x=>String(x.id)===String(txnId)):null;
+    if(txnId&&!old){alert('यह रिकॉर्ड नहीं मिला।');return;}
+    const label=key==='advances'?'एडवांस':'जमा';
+    modal((old?'एंट्री बदलें — ':'नई एंट्री — ')+label,
+      `<div class="staff-simple-form">
+        <div class="staff-simple-person">${esc(st.name)} · ${label}</div>
+        <label for="staffTxnAmount">रकम (₹)</label>
+        <input id="staffTxnAmount" type="number" min="1" step="1" inputmode="numeric" placeholder="जैसे 500" value="${old?Number(old.amount):''}">
+        <label for="staffTxnDate">तारीख</label>
+        <input id="staffTxnDate" type="date" value="${old?esc(old.date):today()}" max="${today()}">
+        <label for="staffTxnNote">नोट (वैकल्पिक)</label>
+        <input id="staffTxnNote" type="text" placeholder="कोई जानकारी" value="${old?esc(old.note||''):''}">
+        <button type="button" class="btn staff-save-btn" data-staff-action="save" data-staff-id="${esc(staffId)}" data-kind="${key}" data-txn-id="${old?esc(old.id):''}">${old?'बदलाव सेव करें':'एंट्री सेव करें'}</button>
+      </div>`);
+  }
+  window.openStaffTxnForm=showStaffForm;
+  window.saveStaffTxnDirect=function(staffId,kind,txnId){
+    const st=staffById(staffId); if(!st){alert('कर्मचारी नहीं मिला।');return;}
+    const key=normalizeKind(kind);
+    const amount=Number(byId('staffTxnAmount')?.value);
+    const date=byId('staffTxnDate')?.value;
+    const note=byId('staffTxnNote')?.value?.trim()||'';
+    if(!Number.isFinite(amount)||amount<=0){alert('कृपया सही रकम भरें।');byId('staffTxnAmount')?.focus();return;}
+    if(!date||!/^\d{4}-\d{2}-\d{2}$/.test(date)){alert('कृपया सही तारीख चुनें।');return;}
+    st[key]=Array.isArray(st[key])?st[key]:[];
+    if(txnId){const old=st[key].find(x=>String(x.id)===String(txnId));if(!old){alert('यह रिकॉर्ड नहीं मिला।');return;}old.amount=amount;old.date=date;old.note=note;}
+    else st[key].push({id:'txn-'+Date.now()+'-'+Math.random().toString(36).slice(2,8),date,amount,note});
+    try{localStorage.setItem(K,JSON.stringify(db));render();window.renderStaffLedger(staffId);}
+    catch(e){console.error(e);alert('सेव नहीं हुआ: फोन की स्टोरेज उपलब्धता जाँचें।');}
+  };
+  window.renderStaffLedger=function(staffId){
+    const st=staffById(staffId);if(!st)return;
+    st.advances=Array.isArray(st.advances)?st.advances:[];st.deposits=Array.isArray(st.deposits)?st.deposits:[];
+    const rows=[...st.advances.map(x=>({...x,kind:'advances',label:'एडवांस'})),...st.deposits.map(x=>({...x,kind:'deposits',label:'जमा'}))]
+      .filter(x=>x.date&&/^\d{4}-\d{2}-\d{2}$/.test(x.date)&&Number(x.amount)>0)
+      .sort((a,b)=>b.date.localeCompare(a.date));
+    const totalA=st.advances.reduce((a,x)=>a+(Number(x.amount)||0),0), totalD=st.deposits.reduce((a,x)=>a+(Number(x.amount)||0),0);
+    const monthKeys=[...new Set(rows.map(x=>x.date.slice(0,7)))].sort().reverse();let balance=totalA-totalD;
+    const monthCards=monthKeys.map(m=>{
+      const mr=rows.filter(x=>x.date.startsWith(m));const ma=mr.filter(x=>x.kind==='advances').reduce((a,x)=>a+(+x.amount||0),0);const md=mr.filter(x=>x.kind==='deposits').reduce((a,x)=>a+(+x.amount||0),0);
+      const closing=balance;balance-=ma-md;
+      const monthLabel=new Date(m+'-01T12:00:00').toLocaleDateString('hi-IN',{month:'long',year:'numeric'});
+      const days=[...new Set(mr.map(x=>x.date))].sort().reverse().map(d=>{
+        const daily=mr.filter(x=>x.date===d).map(x=>`<div class="staff-simple-row"><div><b>${x.label}</b><small>${esc(x.note||'')}</small></div><strong>${money(x.amount)}</strong><button class="btn light" data-staff-action="edit" data-staff-id="${esc(staffId)}" data-kind="${x.kind}" data-txn-id="${esc(x.id)}">Edit</button><button class="btn red" data-staff-action="delete" data-staff-id="${esc(staffId)}" data-kind="${x.kind}" data-txn-id="${esc(x.id)}">×</button></div>`).join('');
+        return `<div class="staff-simple-date">${dateLabel(d)}</div>${daily}`;
+      }).join('');
+      return `<section class="staff-simple-month"><h3>${monthLabel}</h3>${days}<div class="staff-simple-close"><span>कुल जमा <b>${money(md)}</b></span><span>कुल एडवांस <b>${money(ma)}</b></span><span>महीने के अंत का बकाया <b>${money(closing)}</b></span></div></section>`;
+    }).join('');
+    modal(st.name+' — कर्मचारी हिस्ट्री',`<div class="staff-simple-summary"><div><small>कुल एडवांस</small><b>${money(totalA)}</b></div><div><small>कुल जमा</small><b>${money(totalD)}</b></div><div><small>कुल बकाया</small><b>${money(totalA-totalD)}</b></div></div>
+      <div class="staff-simple-actions"><button type="button" class="btn light" data-staff-action="add" data-staff-id="${esc(staffId)}" data-kind="deposits">+ जमा जोड़ें</button><button type="button" class="btn" data-staff-action="add" data-staff-id="${esc(staffId)}" data-kind="advances">+ एडवांस जोड़ें</button></div>
+      <div class="staff-simple-history">${monthCards||'<p class="history-empty">अभी कोई जमा या एडवांस रिकॉर्ड नहीं है</p>'}</div>`);
+  };
+  document.addEventListener('click',function(ev){
+    const b=ev.target.closest('[data-staff-action]');if(!b)return;
+    ev.preventDefault();ev.stopPropagation();
+    const action=b.dataset.staffAction,id=b.dataset.staffId,kind=b.dataset.kind,txn=b.dataset.txnId||'';
+    if(action==='add')showStaffForm(id,kind,null);
+    else if(action==='save')window.saveStaffTxnDirect(id,kind,txn);
+    else if(action==='edit')showStaffForm(id,kind,txn);
+    else if(action==='delete'){
+      const st=staffById(id);if(!st||!confirm('यह रिकॉर्ड हटाएँ?'))return;
+      const key=normalizeKind(kind);st[key]=(st[key]||[]).filter(x=>String(x.id)!==String(txn));
+      localStorage.setItem(K,JSON.stringify(db));render();window.renderStaffLedger(id);
+    }
+  },true);
+})();
+
+</script>
 </body></html>
